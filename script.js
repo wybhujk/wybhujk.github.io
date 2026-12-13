@@ -41,7 +41,7 @@ const pages = [
   { title: "SafePi · Collision-aware pick and place", description: "Frozen π0.5, RGB-D grasp planning, and safety filtering in simulation", path: "/projects/safepi.html" },
   { title: "Humanoid motion imitation", description: "Unitree G1 motion learning", path: "/projects/humanoid.html" },
   { title: "Robotic grasping", description: "Language-guided grasp planning", path: "/projects/grasping.html" },
-  { title: "Autonomous sweeping robot", description: "STM32 and RDK X5 mobile robotics", path: "/projects/sweeper.html" },
+  { title: "Autonomous sweeping robot", description: "STM32 and Raspberry Pi 5 mobile robotics", path: "/projects/sweeper.html" },
   { title: "Self-balancing robot", description: "FOC and cascaded control", path: "/projects/balancing.html" },
   { title: "Mobile manipulation", description: "Robot-arm kinematics and mobile control", path: "/projects/mobile-manipulation.html" },
   { title: "VEX U robotics", description: "Competition robot, autonomous routes, and color sorting", path: "/competition/index.html" },
