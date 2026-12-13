@@ -106,6 +106,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .project-wide-figure { margin-top: 22px; }
 .project-wide-figure img { background: var(--media); }
 .project-lead-photo { max-width: 420px; margin-bottom: 22px; }
+.cv-mobile { display: none; }
 .cv-actions { display: flex; flex-wrap: wrap; gap: 22px; margin-bottom: 20px; }
 .cv-document { display: block; width: 100%; height: min(1180px, 85vh); border: 1px solid var(--line); background: var(--media); }
 .cv-document p { padding: 20px; }
@@ -200,7 +201,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   .competition-gallery { grid-template-columns: 1fr; gap: 22px; }
   .record-section { grid-template-columns: 1fr; gap: 8px; }
   .record-image { max-width: 260px; }
-  .cv-document { height: 74vh; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -210,4 +210,14 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 @media (max-width: 540px) {
   .competition-opening { grid-template-columns: 1fr; }
   .competition-lead { max-width: 360px; }
+}
+
+@media (max-width: 700px) {
+  .cv-document, .cv-shortcuts { display: none; }
+  .cv-mobile { display: block; }
+  .cv-mobile h2 { margin: 24px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 21px; }
+  .cv-mobile h3 { margin: 14px 0 0; font-size: 16px; }
+  .cv-mobile p { margin: 5px 0 10px; }
+  .cv-mobile article p:first-of-type { color: var(--muted); font-size: 14px; margin: 2px 0; }
+  .cv-page .page-subtitle { margin-bottom: 16px; }
 }
