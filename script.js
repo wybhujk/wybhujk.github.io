@@ -35,16 +35,16 @@ window.addEventListener("hashchange", followProjectBookmark);
 const pages = [
   { title: "about", description: "Biography and research interests", path: "/index.html" },
   { title: "projects", description: "Selected robotics projects", path: "/projects/index.html" },
-  { title: "competition", description: "VEX U World Championship and robot control", path: "/competition/index.html" },
+  { title: "competition · Autonomous driving in VEX U", description: "VEX U World Championship, localization, EKF, PROS and LemLib", path: "/competition/index.html" },
   { title: "CV", description: "Curriculum vitae PDF", path: "/cv/index.html" },
-  { title: "Safe reinforcement learning", description: "Autonomous racing and safety filtering", path: "/projects/safe-rl.html" },
-  { title: "SafePi · Collision-aware pick and place", description: "Frozen π0.5, RGB-D grasp planning, and safety filtering in simulation", path: "/projects/safepi.html" },
-  { title: "Humanoid motion imitation", description: "Unitree G1 motion learning", path: "/projects/humanoid.html" },
-  { title: "Robotic grasping", description: "Language-guided grasp planning", path: "/projects/grasping.html" },
+  { title: "A racing copilot at Johns Hopkins", description: "Spoken cues, Hamilton–Jacobi safety filter, MuJoCo Warp and Assetto Corsa", path: "/projects/safe-rl.html" },
+  { title: "SafePi · Runtime safety filtering for VLA policies", description: "Independent project: SO-101, π0.5, RGB-D recovery, MuJoCo, Panda and AEGIS", path: "/projects/safepi.html" },
+  { title: "Motion imitation on the Unitree G1", description: "Monocular video, GVHMR, BeyondMimic, Tai Chi and the Charleston, SuperMimic", path: "/projects/humanoid.html" },
+  { title: "Robotic grasping", description: "RealMan RM65, RealSense D435, GraspNet and language-guided grasping", path: "/projects/grasping.html" },
   { title: "Autonomous sweeping robot", description: "STM32 and Raspberry Pi 5 mobile robotics", path: "/projects/sweeper.html" },
-  { title: "Self-balancing robot", description: "FOC and cascaded control", path: "/projects/balancing.html" },
-  { title: "Mobile manipulation", description: "Robot-arm kinematics and mobile control", path: "/projects/mobile-manipulation.html" },
-  { title: "VEX U robotics", description: "Competition robot, autonomous routes, and color sorting", path: "/competition/index.html" },
+  { title: "FOC-based self-balancing robot", description: "Wheel-legged robot, dual STM32, FOC, IMU, PID and feedback faults", path: "/projects/balancing.html" },
+  { title: "Robot arm and mobile robot control", description: "Camera-guided grasping, arm kinematics, and STM32 navigation", path: "/projects/mobile-manipulation.html" },
+  { title: "Teaching and mentoring", description: "Teaching assistant for Advanced Robotics; mentoring new VEX U members", path: "/index.html#leadership" },
 ];
 
 const dialog = document.createElement("dialog");
@@ -69,7 +69,11 @@ function renderSearch() {
   for (const page of matches) {
     const link = document.createElement("a");
     link.href = `${root}${page.path}`;
-    link.textContent = page.title;
+    if (page.path.startsWith("/projects/") && !page.path.endsWith("index.html")) {
+      link.target = "_blank";
+      link.rel = "noopener";
+    }
+    link.textContent = page.title + (link.target ? " ↗" : "");
     const detail = document.createElement("small");
     detail.textContent = page.description;
     link.append(detail);
@@ -86,6 +90,15 @@ function openSearch() {
 
 document.querySelectorAll(".search-trigger").forEach((button) => button.addEventListener("click", openSearch));
 input.addEventListener("input", renderSearch);
+dialog.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    dialog.close();
+  }
+});
+results.addEventListener("click", (event) => {
+  if (event.target.closest("a")) dialog.close();
+});
 document.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();

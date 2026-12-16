@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Monocular video to 3D human motion, G1 retargeting, and reinforcement learning.">
+  <meta name="description" content="Unitree G1 motion imitation from a single RGB video: reconstruction, retargeting, tracking policies, hardware results and a SuperMimic follow-up in simulation.">
   <meta name="theme-color" content="#ffffff">
-  <title>Vision-Based Humanoid Motion Imitation from Monocular Videos | Yanbin Wang</title>
+  <title>Motion Imitation on the Unitree G1 | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <script defer src="../script.js"></script>
@@ -19,46 +19,160 @@
       <button class="nav-tool theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">◐</button>
     </nav>
   </div></header>
-  <main class="container subpage project-page">
+  <main class="container subpage project-page humanoid-page">
     <a class="project-back" href="index.html">← All projects</a>
-    <h1>Vision-Based Humanoid Motion Imitation from Monocular Videos</h1>
-    <p class="page-subtitle project-summary">Monocular video to 3D human motion, G1 retargeting, and reinforcement learning.</p>
-    <ul class="project-points">
-      <li>Recover SMPL motion from RGB video, then retarget it to the Unitree G1 through constrained inverse kinematics.</li>
-      <li>Train an imitation policy in Isaac Lab and evaluate motion playback in simulation and on the physical robot.</li>
-    </ul>
-    <div class="project-gallery project-gallery--video">
-      <figure><video controls playsinline preload="none" poster="../assets/g1-reconstruction.webp" aria-label="Monocular human motion reconstruction demonstration"><source src="../assets/g1-reconstruction.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Monocular motion reconstruction</figcaption></figure>
-      <figure><video controls playsinline preload="none" poster="../assets/g1-simulation.webp" aria-label="G1 motion imitation policy in simulation"><source src="../assets/g1-simulation.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>G1 policy in simulation</figcaption></figure>
-    </div>
-    <figure class="project-wide-figure"><a href="../assets/g1-pipeline.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/g1-pipeline.webp" width="1400" height="265" alt="Pipeline from RGB video through SMPL motion reconstruction, G1 retargeting, and imitation policy training"></a><figcaption>Motion-imitation pipeline from the research presentation</figcaption></figure>
-    <section aria-labelledby="g1-demo-title">
-      <h2 id="g1-demo-title">G1 simulation demos</h2>
+    <p class="project-role">Embodied Intelligence Laboratory, Chongqing University · Sep 2025 – Jun 2026 · Advisors: Prof. Can Pu and Prof. Chuanyu Yang</p>
+    <h1>Motion Imitation on the Unitree G1</h1>
+    <p class="page-subtitle project-summary">A reference motion can respect every joint limit and still make a humanoid lose its balance. Why, and what helps?</p>
+    <p>I trained a 29-DoF Unitree G1 to imitate full-body human motion from a single RGB video, without a motion capture system. On the physical robot, the policy performed <strong>Tai Chi and the Charleston for over 30 seconds each without falling</strong>.</p>
+    <p>Every video on this page comes from reconstruction or simulation and is labeled that way. Hardware footage is not included.</p>
+    <p><a href="#simulation-demos">Simulation videos</a> · <a href="#original-pipeline">Video to robot</a> · <a href="#balance">Why feasible motions still fall</a> · <a href="#project-update">Follow-up study</a></p>
+
+    <section aria-labelledby="g1-demo-title" id="simulation-demos">
+      <h2 id="g1-demo-title">G1 policies in simulation</h2>
       <div class="project-gallery project-gallery--video">
-        <figure>
-          <video controls playsinline preload="none" poster="../assets/demos/g1-tai-chi.webp" aria-label="G1 Tai Chi simulation">
+        <figure class="project-gallery-wide">
+          <video controls playsinline preload="none" poster="../assets/demos/g1-tai-chi.webp" aria-label="G1 Tai Chi in MuJoCo simulation">
             <source src="../assets/demos/g1-tai-chi.mp4" type="video/mp4">
             Your browser does not support video playback.
           </video>
-          <figcaption>Tai Chi</figcaption>
+          <figcaption><span class="media-label">Simulation</span>Tai Chi in MuJoCo.</figcaption>
         </figure>
         <figure>
-          <video controls playsinline preload="none" poster="../assets/demos/g1-dance.webp" aria-label="G1 Dance simulation">
+          <video controls playsinline preload="none" poster="../assets/demos/g1-dance.webp" aria-label="G1 dance in MuJoCo simulation">
             <source src="../assets/demos/g1-dance.mp4" type="video/mp4">
             Your browser does not support video playback.
           </video>
-          <figcaption>Dance</figcaption>
+          <figcaption><span class="media-label">Simulation</span>Dance in MuJoCo.</figcaption>
         </figure>
         <figure>
-          <video controls playsinline preload="none" poster="../assets/demos/g1-tennis.webp" aria-label="G1 Tennis simulation">
+          <video controls playsinline preload="none" poster="../assets/demos/g1-tennis.webp" aria-label="G1 tennis motion in MuJoCo simulation">
             <source src="../assets/demos/g1-tennis.mp4" type="video/mp4">
             Your browser does not support video playback.
           </video>
-          <figcaption>Tennis</figcaption>
+          <figcaption><span class="media-label">Simulation</span>Tennis swing in MuJoCo.</figcaption>
         </figure>
       </div>
     </section>
 
+    <section class="humanoid-section" id="original-pipeline" aria-labelledby="original-pipeline-title">
+      <h2 id="original-pipeline-title">From one video to the robot</h2>
+      <figure class="project-wide-figure"><a href="../assets/g1-pipeline.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/g1-pipeline.webp" width="1400" height="265" loading="lazy" alt="Pipeline from RGB video through SMPL motion reconstruction, G1 retargeting, and imitation policy training"></a><figcaption>Video reconstruction → motion retargeting → imitation policy.</figcaption></figure>
+      <p>GVHMR reconstructs the performer’s 3D pose and root motion in world coordinates from a monocular clip. GMR then uses constrained inverse kinematics to adapt the SMPL poses to the G1’s joint limits and body proportions, producing a pelvis pose and 29 joint angles per frame. The maximum end-effector position error stayed below 5 cm during 30 Hz kinematic playback.</p>
+      <p>I resampled the reference and computed body-link poses from the joint trajectories. These targets trained a BeyondMimic-based tracking policy with PPO in 4,096 parallel Isaac Lab environments, with randomized disturbances during training.</p>
+      <div class="project-gallery project-gallery--video">
+        <figure><video controls playsinline preload="none" poster="../assets/g1-reconstruction.webp" aria-label="Monocular human motion reconstruction demonstration"><source src="../assets/g1-reconstruction.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption><span class="media-label">Reconstruction</span>Monocular motion reconstruction.</figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="../assets/g1-simulation.webp" aria-label="Earlier G1 motion imitation policy in simulation"><source src="../assets/g1-simulation.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption><span class="media-label">Simulation</span>An earlier G1 policy.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="humanoid-section" id="balance" aria-labelledby="balance-title">
+      <h2 id="balance-title">Why a feasible motion can still cause a fall</h2>
+      <p>Retargeting makes each pose kinematically feasible. It does not make the motion dynamically easy. Even when a motion was kinematically feasible, the G1 could lose its balance trying to realign every limb after a slight drift.</p>
+      <h3>Track the torso globally, everything else relative to it</h3>
+      <p>To preserve the motion’s style while allowing for this drift, I redesigned the reward function so the G1 tracked the torso’s position and orientation in world coordinates and the other body parts relative to the torso. The robot keeps the shape of the movement without being pushed to remove a small global offset all at once.</p>
+      <h3>Practice the hard parts more often</h3>
+      <p>I divided each sequence into roughly one-second segments and oversampled those with high failure rates. This improved tracking during rapid weight shifts.</p>
+      <p>The tracking policy builds on <a href="https://github.com/HybridRobotics/whole_body_tracking" target="_blank" rel="noopener noreferrer">BeyondMimic</a>.</p>
+    </section>
+
+    <section class="humanoid-section" id="hardware" aria-labelledby="hardware-title">
+      <h2 id="hardware-title">Moving to the physical G1</h2>
+      <p>For hardware, I matched the policy’s input format and control timing on the physical G1 to those used in simulation. In MuJoCo, the exported ONNX policy produces joint position targets for a PD controller. The deployment stack also includes a Unitree SDK2 hardware interface. The physical G1 performed Tai Chi and the Charleston for over 30 seconds each without falling.</p>
+    </section>
+
+    <section class="humanoid-section humanoid-update" id="project-update" aria-labelledby="project-update-title">
+      <div class="humanoid-update-heading">
+        <h2 id="project-update-title">Follow-up study in simulation · SuperMimic</h2>
+        <time datetime="2026-11">November 2026</time>
+      </div>
+      <p>In a separate simulation study, I trained a controller with SuperMimic on a 33.2-second Tai Chi clip. It finished all 165 heading tests, yet a 20° input offset produced roughly 20° of heading error. That gap is why I measured tracking error alongside completion.</p>
+
+      <div class="project-gallery project-gallery--video humanoid-comparison" id="closed-loop-demo">
+        <figure class="project-gallery-wide">
+          <video controls playsinline preload="none" width="1160" height="586" poster="../assets/humanoid/taiji-poster.webp" aria-describedby="taiji-caption" aria-label="Side-by-side comparison of the Tai Chi reference and the deployed G1 policy">
+            <source src="../assets/humanoid/taiji-sim-to-sim.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+          <figcaption id="taiji-caption"><span class="media-label">Simulation</span>The repaired G1 reference is on the left. The ONNX policy controls G1 in native MuJoCo on the right.</figcaption>
+        </figure>
+      </div>
+
+      <dl class="humanoid-update-changes">
+        <div>
+          <dt>Repairing the motion reference</dt>
+          <dd>
+            <p>I checked each reference pose against the G1 collision geometry and found that the feet could sink into the floor and that the hands sometimes overlapped. I corrected the pelvis height and used constrained inverse kinematics to adjust only the arms, preserving the leg joint trajectories.</p>
+            <p class="humanoid-update-result"><strong>385 → 0 frames</strong> with foot penetration deeper than 1 cm. <strong>102 → 0 frames</strong> with detected self-intersection.</p>
+            <figure class="project-wide-figure humanoid-contact-figure">
+              <img src="../assets/humanoid/taiji-contact-check.webp" width="1007" height="513" loading="lazy" alt="Across the Tai Chi clip, the original lowest foot height varied from minus 2.76 to plus 2.39 centimeters. After repair it stayed within 4 millimeters of the floor.">
+              <figcaption>Height of the lowest foot collision shape at each reference frame. Values below zero indicate penetration. I also checked the interpolated poses at 200 Hz and detected no self-intersection after the repair.</figcaption>
+            </figure>
+          </dd>
+        </div>
+        <div>
+          <dt>Training a world-model-based controller</dt>
+          <dd>
+            <p>I prepared the corrected reference at 50 Hz and trained a policy and dynamics model from scratch with the official SuperMimic implementation. I fit the dynamics model to transitions collected in MuJoCo Warp. Policy updates backpropagated through 32 predicted control steps.</p>
+            <p class="humanoid-update-result"><strong>4 hours</strong> on one RTX 5090 with 1,024 parallel MuJoCo Warp environments and 218.9 million simulated transitions.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Validating the exported policy</dt>
+          <dd>
+            <p>I exported the trained actor to ONNX and set up closed-loop control at 50 Hz using CPU inference in native MuJoCo.</p>
+            <p class="humanoid-update-result">From the first frame, the policy completed <strong>all 1,660 control steps</strong> in both MuJoCo Warp and native MuJoCo.</p>
+          </dd>
+        </div>
+      </dl>
+
+      <h3>Closed-loop tracking</h3>
+      <table class="humanoid-results" aria-label="Tracking errors for the two complete Tai Chi rollouts">
+        <thead><tr><th scope="col">Runtime</th><th scope="col">Pelvis position<br>RMSE</th><th scope="col">Joint angle<br>RMSE</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MuJoCo Warp</th><td>6.14 cm</td><td>0.0443 rad</td></tr>
+          <tr><th scope="row">Native MuJoCo + ONNX CPU</th><td>9.53 cm</td><td>0.0424 rad</td></tr>
+        </tbody>
+      </table>
+      <p>Each row reports one rollout of the training clip from its first frame. To check the export, I compared ONNX and PyTorch actions on 64 reference states. The largest absolute difference in a normalized joint command was 4.29 × 10<sup>−6</sup>. A fresh process reproduced the native MuJoCo rollout exactly.</p>
+
+      <h3>Tracking under changes in heading and friction</h3>
+      <p>I tested the same ONNX policy in native MuJoCo at five starting headings (0°, ±15°, and ±30° relative to the reference) and three foot–floor sliding-friction coefficients. Each combination was run once from the first reference frame. Completion means reaching all 1,660 control steps.</p>
+      <table class="humanoid-results" aria-label="Tai Chi rollout completion and pelvis tracking error across five starting headings per friction level">
+        <thead><tr><th scope="col">Sliding friction</th><th scope="col">Completed runs</th><th scope="col">Pelvis RMSE range</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0.60 (nominal)</th><td>5 / 5</td><td>3.5–9.5 cm</td></tr>
+          <tr><th scope="row">0.40</th><td>5 / 5</td><td>5.0–11.2 cm</td></tr>
+          <tr><th scope="row">0.20</th><td>5 / 5</td><td>10.0–20.9 cm</td></tr>
+        </tbody>
+      </table>
+      <p>Across the five matched starting headings, reducing friction from 0.60 to 0.20 increased median horizontal pelvis RMSE from <strong>6.6 to 16.8 cm</strong>. Median pelvis-height RMSE stayed near 0.8 cm.</p>
+
+      <!-- taiji-matched-comparison:start -->
+      <h3>Matched comparison of actor inputs</h3>
+      <p>I trained the two policies on the same Tai Chi clip with 218,855,424 simulated transitions each, then evaluated the same 15 heading and friction conditions in native MuJoCo.</p>
+      <table class="humanoid-results humanoid-matched-results" aria-label="Matched comparison of simulator-state and sensor-input policies">
+        <thead><tr><th scope="col">Actor inputs</th><th scope="col">Completed</th><th scope="col">Median horizontal<br>pelvis RMSE</th><th scope="col">Median joint<br>RMSE</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Simulator state</th><td>15 / 15</td><td>8.9 cm</td><td>0.0445 rad</td></tr>
+          <tr><th scope="row">Sensor inputs</th><td>15 / 15</td><td>4.6 cm</td><td>0.0434 rad</td></tr>
+        </tbody>
+      </table>
+      <p>The sensor-input actor uses projected gravity, angular velocity, joint position and velocity, and the previous action. Both policies use the pelvis orientation from the simulator to express the reference orientation relative to the robot.</p>
+      <!-- taiji-matched-comparison:end -->
+
+      <h3 id="heading-tests">Finishing the motion with the wrong heading</h3>
+      <p>I added fixed offsets and linear drift to the heading used to compute the relative orientation target. Each of the 11 settings used the same 15 combinations of starting heading and foot friction. All <strong>165 simulated rollouts</strong> finished the clip.</p>
+      <table class="humanoid-results humanoid-matched-results" aria-label="Selected heading-error tests and pelvis heading tracking accuracy">
+        <thead><tr><th scope="col">Heading input error</th><th scope="col">Completed</th><th scope="col">Median heading<br>RMSE</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">None</th><td>15 / 15</td><td>1.5°</td></tr>
+          <tr><th scope="row">Fixed offset of ±20°</th><td>30 / 30</td><td>19.6–20.2°</td></tr>
+          <tr><th scope="row">Drift from 0° to ±20°</th><td>30 / 30</td><td>11.1–11.6°</td></tr>
+        </tbody>
+      </table>
+      <p>A constant 20° input error produced about 20° of pelvis heading RMSE on this motion. The next research question is how to preserve orientation accuracy when the heading estimate becomes unreliable.</p>
+    </section>
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>
 </body>

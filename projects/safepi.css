@@ -38,6 +38,7 @@
 .safepi-results thead, .safepi-result { background: var(--media); }
 .safepi-result th:first-child, .safepi-result td { font-weight: 700; }
 .safepi-data-link { margin-top: 9px; font-size: 14px; }
+.safepi-so101 video { aspect-ratio: 32 / 27; height: auto; }
 
 @media (max-width: 720px) {
   .safepi-opening { grid-template-columns: 1fr; gap: 18px; }
@@ -45,4 +46,22 @@
 
 @media (max-width: 420px) {
   .safepi-results th, .safepi-results td { padding: 7px 5px; }
+}
+
+.so101-table { font-variant-numeric: tabular-nums; }
+.so101-table th:first-child { width: 46%; }
+.recovery-bars { margin: 20px 0; padding: 18px; background: var(--media); border-radius: 5px; }
+.recovery-bars figcaption { margin-bottom: 13px; font-weight: 500; }
+.recovery-bars div { display: grid; grid-template-columns: 175px 1fr 50px; align-items: center; gap: 12px; margin: 7px 0; font-size: 14px; }
+.recovery-bars strong { font-variant-numeric: tabular-nums; text-align: right; }
+.recovery-bars meter { width: 100%; height: 24px; border: none; background: transparent; }
+.recovery-bars meter::-webkit-meter-bar { background: var(--background); border: 0; border-radius: 2px; }
+.recovery-bars meter::-webkit-meter-optimum-value { background: var(--accent); }
+.recovery-bars meter::-moz-meter-bar { background: var(--accent); }
+#panda-study { border-top: 1px solid var(--line); padding-top: 26px; }
+@media (max-width: 540px) {
+  .recovery-bars div { grid-template-columns: 1fr 44px; gap: 0 8px; }
+  .recovery-bars span { grid-column: 1 / -1; }
+  .safepi-results { font-size: 13px; }
+  .safepi-results th { overflow-wrap: anywhere; }
 }

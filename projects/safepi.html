@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RGB-D grasp planning and safety filtering for a frozen vision-language-action policy in MuJoCo.">
+  <meta name="description" content="SafePi: a runtime safety layer that checks a frozen π0.5 policy’s actions on a simulated SO-101 arm, and why avoiding collisions is not enough to finish the task.">
   <meta name="theme-color" content="#ffffff">
-  <title>SafePi · Collision-Aware Pick and Place with π0.5 | Yanbin Wang</title>
+  <title>SafePi · Runtime Safety Filtering for Vision-Language-Action Policies | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="safepi.css">
@@ -22,8 +22,63 @@
   </div></header>
   <main class="container subpage project-page safepi-page">
     <a class="project-back" href="index.html">← All projects</a>
-    <h1>SafePi · Collision-Aware Pick and Place with π0.5</h1>
-    <p class="page-subtitle project-summary">Can a frozen π0.5 policy pick up and place a carton when a bottle crowds the grasp approach?</p>
+    <p class="project-role">Independent project · Nov 2026 – present · SO-101 in MuJoCo</p>
+    <h1>SafePi · Runtime Safety Filtering for Vision-Language-Action Policies</h1>
+    <p class="page-subtitle project-summary">A safety layer stops a robot arm mid-task. Who decides what happens next?</p>
+    <p>In our <a href="safe-rl.html">racing copilot</a> at Johns Hopkins, the driver decides how to continue after the safety filter steps in. An autonomous arm has to make that decision itself. SafePi is my independent project. It shares this question with the racing work but is not part of the JHU lab’s research.</p>
+    <p>SafePi is a safety layer that uses RGB-D images and joint feedback to check each action proposed by a frozen π0.5 vision-language-action policy. When it detects a collision risk, it pauses the SO-101 arm and triggers replanning.</p>
+
+    <figure class="project-flow" id="so101-follow-up">
+      <figcaption>How SafePi checks the SO-101</figcaption>
+      <ol class="flow-row" role="list">
+        <li><strong>Propose an action</strong><small>The frozen π0.5 policy proposes the next action from camera views and joint feedback.</small></li>
+        <li><strong>Check for collision risk</strong><small>RGB-D images and joint readings show whether the arm and the carried object have room to move.</small></li>
+        <li><strong>Pause and replan</strong><small>If an action risks a collision, the arm stops and SafePi triggers replanning.</small></li>
+      </ol>
+    </figure>
+    <section aria-labelledby="so101-results">
+      <h2 id="so101-results">Avoiding collisions is not the same as finishing</h2>
+      <p>In MuJoCo, the arm completed all <strong>50</strong> pick-and-place trials across five static layouts. When an obstacle entered its path and kept moving, the arm repeatedly stopped and replanned. It avoided collisions but completed the task in only <strong>7 of 20</strong> trials.</p>
+      <table class="safepi-results so101-table" aria-label="SO-101 simulation results by test condition">
+        <thead><tr><th scope="col">MuJoCo condition</th><th scope="col">Completed</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Five static layouts</th><td>50/50</td></tr>
+          <tr><th scope="row">Obstacle enters the path and keeps moving</th><td>7/20, no collisions</td></tr>
+        </tbody>
+      </table>
+      <p>These results cover simulation only. The policy uses the <a href="https://huggingface.co/ViVi-AI/pi05_so101_pick_place" target="_blank" rel="noopener noreferrer">ViVi-AI π0.5 checkpoint</a> with its backbone kept frozen.</p>
+    </section>
+
+    <section aria-labelledby="next-question">
+      <h2 id="next-question">The question I want to study next</h2>
+      <p>Each stop was reasonable on its own. Together, the stops and replans kept the arm from finishing. A safety mechanism also has to preserve the robot’s ability to complete the task.</p>
+      <p>I would like to use motion prediction to decide when an intervention is needed, when it is safe to resume, and which safe path is most likely to complete the task. Could a robot anticipate which plans are likely to trigger repeated interventions and choose one that lets it finish safely?</p>
+    </section>
+
+    <section aria-labelledby="gripper-test">
+      <h2 id="gripper-test">What a lost grasp looks like</h2>
+      <p>These clips show an earlier static test with the same starting seed. They isolate the effect of fingertip geometry during a stop.</p>
+      <div class="project-gallery project-gallery--video safepi-so101">
+        <figure>
+          <video controls playsinline preload="none" width="640" height="540" poster="../assets/safepi/so101-recovery.webp" aria-label="Simulated SO-101 stops, recovers, and places the cube with extended fingertip pads">
+            <source src="../assets/safepi/so101-recovery.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+          <figcaption>Extended fingertip pads · The arm resumes and completes placement.</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" width="640" height="540" poster="../assets/safepi/so101-grasp-loss.webp" aria-label="Simulated SO-101 stops after the standard gripper loses the cube during recovery">
+            <source src="../assets/safepi/so101-grasp-loss.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+          <figcaption>Standard gripper · The cube slips and the recovery stops.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <h2 id="panda-study">Earlier study · Franka Panda in SafeLIBERO</h2>
+    <p>Before testing the SO-101, I studied a different failure on a simulated Panda. A filter could keep the gripper clear of a bottle yet leave it unable to reach a carton.</p>
+    <p><a href="#failure-analysis">Watch the comparison</a> · <a href="#matched-trials">Compare four controllers</a></p>
     <figure class="safepi-flow safepi-problem" aria-labelledby="safepi-problem-title">
       <figcaption id="safepi-problem-title">Why the original SafePi controller stalled</figcaption>
       <a href="../assets/safepi/baseline-failure.svg" target="_blank" rel="noopener">
@@ -33,10 +88,10 @@
     </figure>
     <div class="safepi-opening">
       <div class="safepi-intro">
-        <p>In my earlier <a href="grasping.html">GraspNet project</a>, I used RGB-D perception to select collision-checked grasps on an RM65 arm. SafePi extends that question to grasping and transfer with a learned policy on a simulated Franka Panda in MuJoCo.</p>
+        <p>I added a raised approach for tight spaces, then returned control to π0.5 and tracked the carton during transport. The two evaluations below use different time budgets.</p>
         <div class="safepi-summary" aria-label="Results at a glance">
-          <a href="#matched-trials"><strong>7/12</strong><span>complete placements within 300 controls</span></a>
-          <a href="#tight-layout"><strong>3/3</strong><span>zero-contact placements within 450 controls in the tight layout</span></a>
+          <a href="#matched-trials"><strong>7/12</strong><span>safe placements in the original evaluation within 300 controls</span></a>
+          <a href="#tight-layout"><strong>3/3</strong><span>safe placements after the follow-up changes within 450 controls in one tight layout</span></a>
         </div>
         <h2>My contributions</h2>
         <ul class="project-points">
@@ -46,7 +101,7 @@
         </ul>
       </div>
       <figure class="safepi-flow" aria-labelledby="safepi-flow-title">
-        <figcaption id="safepi-flow-title">Updated SafePi control flow</figcaption>
+        <figcaption id="safepi-flow-title">Panda controller after the changes</figcaption>
         <a href="../assets/safepi/control-flow.svg" target="_blank" rel="noopener">
           <img src="../assets/safepi/control-flow.svg" width="605" height="563" alt="Two RGB-D views guide a raised approach when clearance is tight and a feasible route exists. Otherwise, and after the approach, π0.5 supplies the motion reference. A safety QP filters motion using link, gripper, and payload clearance. The π0.5 gripper command goes directly to the simulated Panda.">
         </a>
@@ -76,7 +131,7 @@
     </section>
 
     <section aria-labelledby="simulation-results">
-      <h2 id="simulation-results">Simulation results</h2>
+      <h2 id="simulation-results">Panda simulation results</h2>
       <h3 id="matched-trials">Four bottle layouts across 12 matched trials</h3>
       <p>Each method ran on the same orange-juice task and initial states. For the first SafePi controller, three trials were used in development and the remaining nine ran after the controller was frozen.</p>
       <table class="safepi-results" aria-labelledby="matched-trials">
@@ -109,10 +164,11 @@
     </section>
 
     <section aria-labelledby="limitations">
-      <h2 id="limitations">Limitations and next experiments</h2>
-      <p>In the milk-carton scene, only one RGB-D view passed localization, so the approach planner stayed inactive and grasping failed. In the orange-juice runs, repeated closing and reopening after handoff consumed much of the 300-control budget. My next tests would target that delay, then evaluate the frozen controller on bottle positions kept out of development.</p>
+      <h2 id="limitations">Panda study limitations</h2>
+      <p>In the milk-carton scene, only one RGB-D view passed localization, so the approach planner stayed inactive and grasping failed. In the orange-juice runs, repeated closing and reopening after handoff consumed much of the 300-control budget. The tight-layout result covers a single bottle position.</p>
       <p>Built on the frozen <a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener noreferrer">OpenPI π0.5 LIBERO checkpoint</a> and <a href="https://github.com/THU-RCSCT/vlsa-aegis" target="_blank" rel="noopener noreferrer">AEGIS / SafeLIBERO</a>.</p>
     </section>
+
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>
 </body>

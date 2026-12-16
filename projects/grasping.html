@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Language-guided target selection and RGB-D grasp planning on an RM65 arm.">
+  <meta name="description" content="Target selection, RGB-D point clouds, and 6-DoF grasp planning with GraspNet.">
   <meta name="theme-color" content="#ffffff">
-  <title>Vision-Based Robotic Grasping with GraspNet | Yanbin Wang</title>
+  <title>Language-Guided Grasping in Clutter | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <script defer src="../script.js"></script>
@@ -21,18 +21,33 @@
   </div></header>
   <main class="container subpage project-page">
     <a class="project-back" href="index.html">← All projects</a>
-    <h1>Vision-Based Robotic Grasping with GraspNet</h1>
-    <p class="page-subtitle project-summary">Language-guided target selection and RGB-D grasp planning on an RM65 arm.</p>
-    <figure class="project-wide-figure project-lead-photo"><img src="../assets/grasp-robot.webp" width="1179" height="1334" alt="RM65 robot arm grasping a banana in a tabletop test"></figure>
-    <ul class="project-points">
-      <li>Use Qwen2.5-VL to identify the requested object, then detection and SAM masks to constrain 3D grasp candidates.</li>
-      <li>Filter GraspNet poses for collisions and robot approach-angle limits before real-world grasp execution.</li>
-    </ul>
+    <p class="project-role">Institute of System Intelligence and Control, School of Automation, CQU · Mar – Aug 2025 · Advisor: Prof. Gangshan Jing</p>
+    <h1>Language-Guided Grasping in Clutter</h1>
+    <p class="page-subtitle project-summary">A robot can find a good grasp on the wrong object. My goal was to make the RM65 pick the item named in a written instruction, even when other objects crowded the gripper.</p>
+    <p>I enabled the RealMan RM65 to grasp specific objects based on written instructions. Qwen2.5-VL identifies the requested object and GraspNet generates 6-DoF grasp poses. Hand–eye calibration of the RealSense D435 lets me express each candidate grasp in the robot’s base frame and check the approach against the surrounding point cloud.</p>
+    <p>In <strong>50 language-guided grasping trials</strong> with randomized object layouts, the system succeeded <strong>90%</strong> of the time. The original GraspNet-based system achieved 75% on a separate, untargeted grasping task.</p>
+    <figure class="project-flow">
+      <figcaption>From a target name to a robot command</figcaption>
+      <ol class="flow-row" role="list">
+        <li><strong>Find the target</strong><small>Qwen2.5-VL identifies the requested object. The target is segmented in the RGB-D image.</small></li>
+        <li><strong>Locate it in 3D</strong><small>Back-project the masked depth and transform the target into the RM65 base frame through hand–eye calibration.</small></li>
+        <li><strong>Plan the grasp</strong><small>Screen high-scoring GraspNet poses for collisions, avoid singularities, and favor approaches within 30° of vertical in clutter.</small></li>
+      </ol>
+    </figure>
+    <h2>What the planner sees</h2>
+    <p>The target mask identifies which points belong to the object. The rest of the scene still matters because the fingers need room to close. I used the depth image to check that clearance before sending a grasp to the arm.</p>
     <div class="project-gallery project-gallery--grasp">
       <figure><img src="../assets/grasp-detection.webp" width="640" height="480" alt="Detected banana with bounding box"><figcaption>Target detection</figcaption></figure>
       <figure><img src="../assets/grasp-mask.webp" width="640" height="480" alt="Segmentation mask of the target banana"><figcaption>Target segmentation</figcaption></figure>
       <figure class="project-gallery-wide"><a href="../assets/grasp-pointcloud.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/grasp-pointcloud.webp" width="1400" height="869" alt="RGB-D point cloud and grasp candidates shown in Open3D"></a><figcaption>RGB-D grasp candidates in Open3D</figcaption></figure>
     </div>
+    <figure class="project-wide-figure project-lead-photo">
+      <img src="../assets/grasp-robot.webp" width="1179" height="1334" loading="lazy" alt="Robot arm holding a banana above a tabletop">
+      <figcaption>Banana grasp on the physical arm.</figcaption>
+    </figure>
+    <h2>Checking the perception pipeline offline</h2>
+    <p>On a saved 1280 × 720 RGB-D sample, the planner returned <strong>41</strong> poses with the recorded mask. Running YOLO-World and SAM with the target name “orange” produced <strong>46</strong> poses after filtering. These counts describe offline candidates. The banana images above show a separate example.</p>
+    <p>One question remained after the grasp. What happens if the path changes while the robot is carrying the object? I took that question into <a href="safepi.html">SafePi</a>.</p>
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>
 </body>

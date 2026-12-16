@@ -26,14 +26,16 @@
 
     <div class="competition-opening">
       <div class="competition-intro">
-        <p>I worked on autonomous control and game-piece handling for Chongqing University's VEX U team. We won a division title at the 2026 VEX Robotics World Championship.</p>
-        <p class="competition-techline">PROS C++ <span>·</span> LemLib <span>·</span> IMU + optical sensing</p>
+        <p>I led the development of a localization system that helped our robot time each action on the field. I also built reusable control software for autonomous runs and mentored eight new members in embedded programming, motion control and debugging.</p>
+        <p><strong>Electrical &amp; Controls Team Lead</strong><br>Sep 2025 – May 2026</p>
+        <p><strong>Electrical &amp; Controls Team Member</strong><br>Sep 2024 – Aug 2025</p>
+        <p class="competition-techline">C++ on PROS <span>·</span> LemLib</p>
         <section class="competition-highlights" aria-labelledby="outcomes-title">
           <h2 id="outcomes-title">results</h2>
           <div class="competition-results">
-            <div><strong>2026</strong><span>VEX U World Championship · Division Champion</span></div>
+            <div><strong>2026</strong><span>VEX U World Championship · Division Champion, Top 3 of 121 teams · St. Louis, MO</span></div>
             <div><strong>10–0–0</strong><span>2026 qualification record</span></div>
-            <div><strong>2025</strong><span>VEX U World Championship · Top 16</span></div>
+            <div><strong>2025</strong><span>VEX U World Championship · Top 16 of 109 teams · Dallas, TX</span></div>
           </div>
         </section>
       </div>
@@ -43,30 +45,46 @@
       </figure>
     </div>
 
+    <section class="competition-section" aria-labelledby="problem-title">
+      <h2 id="problem-title">where is the robot actually?</h2>
+      <div class="racing-opening">
+        <div>
+          <p>At the 2025 World Championship, we faced a tradeoff we rarely saw in the lab. If our robot slowed down to collect a game piece, another robot could get there first. At higher speeds, slight wheel slip or a bump could make it miss the pickup.</p>
+          <p>Our autonomous routine relied on preset distances and turn angles. When the wheels slipped, the motor encoders overestimated the distance traveled, so the robot started a pickup too soon.</p>
+          <p>After that championship, I proposed and led the development of a localization system. It fuses tracking-wheel odometry with inertial measurements in an extended Kalman filter. I redesigned the controller to trigger each action from the robot’s estimated position and heading instead of from elapsed distance. Our autonomous task success rate rose from about 50% to over 90%, and in 2026 our team won its division at the World Championship.</p>
+        </div>
+        <figure class="racing-photo">
+          <img src="../assets/vex-field-2026.webp" width="960" height="540" alt="The VEX U competition field with the CQU robot near a scoring goal">
+          <figcaption>VEX U competition, April 2026.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="competition-section" aria-labelledby="software-title">
       <h2 id="software-title">the competition software</h2>
-      <p>The autonomous code coordinates pose-based motion with intake and scoring. Red and blue match routes share the control stack; skills has a separate sequence.</p>
-      <div class="competition-flow" aria-label="Autonomous software architecture from route selection through motion and mechanism control, with sensor feedback">
+      <p>I designed shared localization and motion modules for red alliance, blue alliance and Robot Skills routines. Each route specifies its own waypoints, turns and scoring actions.</p>
+      <div class="competition-flow" aria-label="Autonomous control from route selection to coordinated drive and scoring, with position and game-piece feedback">
         <div class="flow-heading">Autonomous control architecture</div>
         <ol class="flow-row">
-          <li><span class="flow-label">01 / program</span><strong>Red · blue · skills</strong><small>Selected autonomous route</small></li>
-          <li><span class="flow-label">02 / motion</span><strong>Pose · drive · turn</strong><small>LemLib chassis control</small></li>
-          <li><span class="flow-label">03 / mechanisms</span><strong>Intake · sorting · scoring</strong><small>Timed and asynchronous actions</small></li>
+          <li><strong>Select an autonomous route</strong><small>Red alliance, blue alliance, or Robot Skills</small></li>
+          <li><strong>Track position and heading</strong><small>Use the field pose to drive to waypoints and turn.</small></li>
+          <li><strong>Coordinate scoring</strong><small>Overlap intake and scoring with motion where the route allows.</small></li>
         </ol>
         <div class="flow-branches">
-          <div><span>Motion feedback</span><p>IMU heading and LemLib pose control.</p></div>
-          <div><span>Game-piece feedback</span><p>Optical hue, proximity, and motor torque.</p></div>
+          <div><span>Field-relative localization</span><p>My extended Kalman filter combines IMU heading with two tracking wheels at ±45°. I removed wheel travel due to rotation and calibrated the two translation axes separately.</p></div>
+          <div><span>Game-piece feedback</span><p>A proximity reading starts color classification. Motor torque indicates when a game piece may be stuck.</p></div>
         </div>
       </div>
       <div class="competition-notes">
-        <article><h3>Autonomous control</h3><p>Pose resets, point moves, and heading turns run alongside asynchronous intake and scoring.</p></article>
+        <article><h3>Motion chaining</h3><p>I used position and heading checks to start the next action as soon as the robot reached its target. Overlapping motion and collection cut the same routine’s duration by 60%.</p></article>
         <article><h3>Color sorting</h3><p>Proximity-gated, six-sample hue voting drives alliance-aware ejection.</p></article>
-        <article><h3>Jam handling</h3><p>Motor torque triggers braking and timed selector recovery.</p></article>
+        <article><h3>Jam handling</h3><p>I used motor torque to trigger a timed recovery sequence. Interruptions fell from 9 to 2 across 30 trials per configuration.</p></article>
       </div>
     </section>
 
     <section class="competition-section" aria-labelledby="localization-videos-title">
       <h2 id="localization-videos-title">field-relative localization demos</h2>
+      <p>In a 60-second autonomous run on a 3.66 m square field, the robot finished within 10 cm of its intended endpoint. The videos show two seasons under different conditions, so they illustrate the change in approach without measuring it.</p>
       <div class="project-gallery project-gallery--video">
         <figure>
           <video controls playsinline preload="none" poster="../assets/demos/vex-localization-2024.webp" aria-label="December 2024 VEX demo before field-relative localization">

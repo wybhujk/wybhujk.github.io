@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="STM32F407 and Raspberry Pi 5 mobile robot with custom PCB and live trajectory visualization.">
+  <meta name="description" content="Camera and LiDAR navigation on Raspberry Pi 5 with STM32F407 wheel control.">
   <meta name="theme-color" content="#ffffff">
-  <title>Autonomous Sweeping Robot | Yanbin Wang</title>
+  <title>Vision-Guided Sweeping Robot | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <script defer src="../script.js"></script>
@@ -21,9 +21,19 @@
   </div></header>
   <main class="container subpage project-page">
     <a class="project-back" href="index.html">← All projects</a>
-    <h1>Autonomous Sweeping Robot</h1>
-    <p class="page-subtitle project-summary">STM32F407 and Raspberry Pi 5 mobile robot with custom PCB and live trajectory visualization.</p>
-    <p>Integrated embedded motor control, high-level perception, navigation, and hardware bring-up in a complete robot prototype.</p>
+    <p class="project-role">Team lead · Circuit Design and Application · Sep – Dec 2025</p>
+    <h1>Vision-Guided Sweeping Robot</h1>
+    <p class="page-subtitle project-summary">How can a floor sweeper keep its wheels under feedback control while processing camera and LiDAR data?</p>
+    <p>I led the team from PCB design through assembly and floor testing. I put vision, LiDAR processing and path planning on the Raspberry Pi 5 so the STM32F407 could run the motor feedback loop independently.</p>
+    <figure class="project-flow">
+      <figcaption>Perception and motor control</figcaption>
+      <ol class="flow-row" role="list">
+        <li><strong>Sense the scene</strong><small>Process camera images and LiDAR measurements on the Raspberry Pi 5.</small></li>
+        <li><strong>Choose a motion</strong><small>Plan a path and send motion commands to the motor controller.</small></li>
+        <li><strong>Drive the wheels</strong><small>The STM32F407 closes the motor control loop.</small></li>
+      </ol>
+    </figure>
+    <h2>Indoor floor test</h2>
     <div class="project-gallery project-gallery--video">
       <figure class="project-gallery-wide">
         <video controls playsinline preload="none" poster="../assets/demos/sweeper-demo.webp" aria-label="Autonomous sweeping robot floor test">
