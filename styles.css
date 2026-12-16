@@ -289,11 +289,6 @@ img.selected-thumb { display: block; object-fit: cover; }
 .layer-note { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
 .racing-results td { white-space: normal !important; }
 .racing-results tbody th { width: 38%; }
-.research-thread { margin: 4px 0 0; padding: 0; list-style: none; border-left: 2px solid var(--line); }
-.research-thread li { position: relative; padding: 0 0 16px 22px; }
-.research-thread li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-.research-thread strong { display: block; }
-.research-thread p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
 .thread-question { margin: 0 0 16px; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--media); font-style: italic; }
 .media-label { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 3px; background: var(--media); color: var(--foreground); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 
