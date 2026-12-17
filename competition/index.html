@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Yanbin Wang's VEX U robotics competition experience, autonomous control software, and 2026 World Championship division title.">
   <meta name="theme-color" content="#ffffff">
-  <title>competition | Yanbin Wang</title>
+  <title>VEX U Robotics | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <script defer src="../script.js"></script>
@@ -21,12 +21,12 @@
   </div></header>
 
   <main class="container subpage competition-page">
-    <h1>competition</h1>
+    <h1>VEX U Robotics</h1>
     <p class="page-subtitle">CQU VEX U Robotics Team · 2024–2026</p>
 
     <div class="competition-opening">
       <div class="competition-intro">
-        <p>I led the development of a localization system that helped our robot time each action on the field. I also built reusable control software for autonomous runs and mentored eight new members in embedded programming, motion control and debugging.</p>
+        <p>I led the development of a localization system for our competition robot and mentored eight new teammates. Our autonomous task success rate rose from <strong>about 50% to over 90%</strong>.</p>
         <p><strong>Electrical &amp; Controls Team Lead</strong><br>Sep 2025 – May 2026</p>
         <p><strong>Electrical &amp; Controls Team Member</strong><br>Sep 2024 – Aug 2025</p>
         <p class="competition-techline">C++ on PROS <span>·</span> LemLib</p>
@@ -45,13 +45,28 @@
       </figure>
     </div>
 
+    <section class="competition-section" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">2026 World Championship</h2>
+      <div class="project-gallery project-gallery--video competition-gallery">
+        <figure class="project-gallery-wide">
+          <video controls playsinline preload="none" poster="../assets/demos/vex-worlds-2026.webp" aria-label="CQU VEX U 2026 World Championship team film">
+            <source src="../assets/demos/vex-worlds-2026.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+          <figcaption>CQU VEX U team film · 2026 World Championship</figcaption>
+        </figure>
+        <figure><a href="../assets/vex-match.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/vex-match.webp" width="1800" height="1200" alt="Teams gathered around the VEX U field during a match"></a><figcaption>On the competition field.</figcaption></figure>
+        <figure><a href="../assets/vex-team.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/vex-team.webp" width="1800" height="1198" alt="CQU VEX U team holding the 2026 division championship banner and award"></a><figcaption>The team with the division championship award.</figcaption></figure>
+      </div>
+    </section>
+
     <section class="competition-section" aria-labelledby="problem-title">
-      <h2 id="problem-title">where is the robot actually?</h2>
+      <h2 id="problem-title">Wheel slip at the 2025 championship</h2>
       <div class="racing-opening">
         <div>
           <p>At the 2025 World Championship, we faced a tradeoff we rarely saw in the lab. If our robot slowed down to collect a game piece, another robot could get there first. At higher speeds, slight wheel slip or a bump could make it miss the pickup.</p>
           <p>Our autonomous routine relied on preset distances and turn angles. When the wheels slipped, the motor encoders overestimated the distance traveled, so the robot started a pickup too soon.</p>
-          <p>After that championship, I proposed and led the development of a localization system. It fuses tracking-wheel odometry with inertial measurements in an extended Kalman filter. I redesigned the controller to trigger each action from the robot’s estimated position and heading instead of from elapsed distance. Our autonomous task success rate rose from about 50% to over 90%, and in 2026 our team won its division at the World Championship.</p>
+          <p>After the championship, I proposed combining tracking-wheel odometry and inertial measurements in an extended Kalman filter. I rewrote the controller so that the robot started each action when it reached the right position and heading.</p>
         </div>
         <figure class="racing-photo">
           <img src="../assets/vex-field-2026.webp" width="960" height="540" alt="The VEX U competition field with the CQU robot near a scoring goal">
@@ -61,29 +76,14 @@
     </section>
 
     <section class="competition-section" aria-labelledby="software-title">
-      <h2 id="software-title">the competition software</h2>
-      <p>I designed shared localization and motion modules for red alliance, blue alliance and Robot Skills routines. Each route specifies its own waypoints, turns and scoring actions.</p>
-      <div class="competition-flow" aria-label="Autonomous control from route selection to coordinated drive and scoring, with position and game-piece feedback">
-        <div class="flow-heading">Autonomous control architecture</div>
-        <ol class="flow-row">
-          <li><strong>Select an autonomous route</strong><small>Red alliance, blue alliance, or Robot Skills</small></li>
-          <li><strong>Track position and heading</strong><small>Use the field pose to drive to waypoints and turn.</small></li>
-          <li><strong>Coordinate scoring</strong><small>Overlap intake and scoring with motion where the route allows.</small></li>
-        </ol>
-        <div class="flow-branches">
-          <div><span>Field-relative localization</span><p>My extended Kalman filter combines IMU heading with two tracking wheels at ±45°. I removed wheel travel due to rotation and calibrated the two translation axes separately.</p></div>
-          <div><span>Game-piece feedback</span><p>A proximity reading starts color classification. Motor torque indicates when a game piece may be stuck.</p></div>
-        </div>
-      </div>
-      <div class="competition-notes">
-        <article><h3>Motion chaining</h3><p>I used position and heading checks to start the next action as soon as the robot reached its target. Overlapping motion and collection cut the same routine’s duration by 60%.</p></article>
-        <article><h3>Color sorting</h3><p>Proximity-gated, six-sample hue voting drives alliance-aware ejection.</p></article>
-        <article><h3>Jam handling</h3><p>I used motor torque to trigger a timed recovery sequence. Interruptions fell from 9 to 2 across 30 trials per configuration.</p></article>
-      </div>
+      <h2 id="software-title">On the field</h2>
+      <p>Our two tracking wheels sit at ±45°. To estimate how far the robot traveled, I subtracted the wheel motion caused by turns and calibrated each translation axis separately. The same code ran on both alliances’ routes and in Robot Skills.</p>
+      <p>Once we could tell where the robot was, we could start collecting game pieces while it was still moving. Running those actions together cut the time for the same routine by 60%.</p>
+      <p>A teammate worked out how to sort game pieces by color. The robot takes six readings as a piece enters the intake and ejects the opposing team’s pieces. I used motor torque to detect jams and start a timed recovery. Interruptions dropped from nine to two in 30 trials per configuration.</p>
     </section>
 
     <section class="competition-section" aria-labelledby="localization-videos-title">
-      <h2 id="localization-videos-title">field-relative localization demos</h2>
+      <h2 id="localization-videos-title">Localization on the field</h2>
       <p>In a 60-second autonomous run on a 3.66 m square field, the robot finished within 10 cm of its intended endpoint. The videos show two seasons under different conditions, so they illustrate the change in approach without measuring it.</p>
       <div class="project-gallery project-gallery--video">
         <figure>
@@ -100,21 +100,6 @@
           </video>
           <figcaption>April 2026 · With field-relative localization</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section class="competition-section" aria-labelledby="gallery-title">
-      <h2 id="gallery-title">at the championship</h2>
-      <div class="project-gallery project-gallery--video competition-gallery">
-        <figure class="project-gallery-wide">
-          <video controls playsinline preload="none" poster="../assets/demos/vex-worlds-2026.webp" aria-label="CQU VEX U 2026 World Championship team film">
-            <source src="../assets/demos/vex-worlds-2026.mp4" type="video/mp4">
-            Your browser does not support video playback.
-          </video>
-          <figcaption>CQU VEX U team film · 2026 World Championship</figcaption>
-        </figure>
-        <figure><a href="../assets/vex-match.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/vex-match.webp" width="1800" height="1200" alt="Teams gathered around the VEX U field during a match"></a><figcaption>On the competition field.</figcaption></figure>
-        <figure><a href="../assets/vex-team.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/vex-team.webp" width="1800" height="1198" alt="CQU VEX U team holding the 2026 division championship banner and award"></a><figcaption>The team with the division championship award.</figcaption></figure>
       </div>
     </section>
 

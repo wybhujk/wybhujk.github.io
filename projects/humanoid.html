@@ -23,14 +23,12 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Embodied Intelligence Laboratory, Chongqing University · Sep 2025 – Jun 2026 · Advisors: Prof. Can Pu and Prof. Chuanyu Yang</p>
     <h1>Motion Imitation on the Unitree G1</h1>
-    <p class="page-subtitle project-summary">A reference motion can respect every joint limit and still make a humanoid lose its balance. Why, and what helps?</p>
-    <p>I trained a 29-DoF Unitree G1 to imitate full-body human motion from a single RGB video, without a motion capture system. On the physical robot, the policy performed <strong>Tai Chi and the Charleston for over 30 seconds each without falling</strong>.</p>
-    <p>Every video on this page comes from reconstruction or simulation and is labeled that way. Hardware footage is not included.</p>
-    <p><a href="#simulation-demos">Simulation videos</a> · <a href="#original-pipeline">Video to robot</a> · <a href="#balance">Why feasible motions still fall</a> · <a href="#project-update">Follow-up study</a></p>
+    <p>I started with a video of a person moving and trained a Unitree G1 to follow the motion. On the physical robot, both the Tai Chi and Charleston routines ran for over 30 seconds without a fall.</p>
+    <p><a href="#simulation-demos">Simulation videos</a> · <a href="#original-pipeline">Video to robot</a> · <a href="#balance">Balance control</a> · <a href="#project-update">Heading error study</a></p>
 
     <section aria-labelledby="g1-demo-title" id="simulation-demos">
       <h2 id="g1-demo-title">G1 policies in simulation</h2>
-      <div class="project-gallery project-gallery--video">
+      <div class="project-gallery project-gallery--video g1-clips">
         <figure class="project-gallery-wide">
           <video controls playsinline preload="none" poster="../assets/demos/g1-tai-chi.webp" aria-label="G1 Tai Chi in MuJoCo simulation">
             <source src="../assets/demos/g1-tai-chi.mp4" type="video/mp4">
@@ -67,18 +65,16 @@
     </section>
 
     <section class="humanoid-section" id="balance" aria-labelledby="balance-title">
-      <h2 id="balance-title">Why a feasible motion can still cause a fall</h2>
-      <p>Retargeting makes each pose kinematically feasible. It does not make the motion dynamically easy. Even when a motion was kinematically feasible, the G1 could lose its balance trying to realign every limb after a slight drift.</p>
-      <h3>Track the torso globally, everything else relative to it</h3>
-      <p>To preserve the motion’s style while allowing for this drift, I redesigned the reward function so the G1 tracked the torso’s position and orientation in world coordinates and the other body parts relative to the torso. The robot keeps the shape of the movement without being pushed to remove a small global offset all at once.</p>
-      <h3>Practice the hard parts more often</h3>
-      <p>I divided each sequence into roughly one-second segments and oversampled those with high failure rates. This improved tracking during rapid weight shifts.</p>
+      <h2 id="balance-title">Keeping balance during weight shifts</h2>
+      <p>Small errors in position mattered more than I expected. If the G1 drifted a little, trying to pull every limb back to its original position could tip the robot over, even when the reference pose respected every joint limit.</p>
+      <p>I used the torso as a reference. The reward measured its position and orientation in world coordinates and the other body parts relative to it. This let the G1 correct its drift gradually while keeping the shape of the movement.</p>
+      <p>Some of the hardest weight shifts lasted only a moment. I split each routine into roughly one-second segments and started more training episodes in the segments with high failure rates.</p>
       <p>The tracking policy builds on <a href="https://github.com/HybridRobotics/whole_body_tracking" target="_blank" rel="noopener noreferrer">BeyondMimic</a>.</p>
     </section>
 
     <section class="humanoid-section" id="hardware" aria-labelledby="hardware-title">
       <h2 id="hardware-title">Moving to the physical G1</h2>
-      <p>For hardware, I matched the policy’s input format and control timing on the physical G1 to those used in simulation. In MuJoCo, the exported ONNX policy produces joint position targets for a PD controller. The deployment stack also includes a Unitree SDK2 hardware interface. The physical G1 performed Tai Chi and the Charleston for over 30 seconds each without falling.</p>
+      <p>In MuJoCo, the exported ONNX policy generates joint position targets for a PD controller. I matched the input format and control timing on the physical G1 using the Unitree SDK2 interface.</p>
     </section>
 
     <section class="humanoid-section humanoid-update" id="project-update" aria-labelledby="project-update-title">
@@ -87,6 +83,7 @@
         <time datetime="2026-11">November 2026</time>
       </div>
       <p>In a separate simulation study, I trained a controller with SuperMimic on a 33.2-second Tai Chi clip. It finished all 165 heading tests, yet a 20° input offset produced roughly 20° of heading error. That gap is why I measured tracking error alongside completion.</p>
+      <details class="study"><summary>View SuperMimic experiments, video and error analysis</summary>
 
       <div class="project-gallery project-gallery--video humanoid-comparison" id="closed-loop-demo">
         <figure class="project-gallery-wide">
@@ -163,6 +160,7 @@
 
       <h3 id="heading-tests">Finishing the motion with the wrong heading</h3>
       <p>I added fixed offsets and linear drift to the heading used to compute the relative orientation target. Each of the 11 settings used the same 15 combinations of starting heading and foot friction. All <strong>165 simulated rollouts</strong> finished the clip.</p>
+      <p class="study-note">Selected conditions below cover 75 of the 165 simulated runs.</p>
       <table class="humanoid-results humanoid-matched-results" aria-label="Selected heading-error tests and pelvis heading tracking accuracy">
         <thead><tr><th scope="col">Heading input error</th><th scope="col">Completed</th><th scope="col">Median heading<br>RMSE</th></tr></thead>
         <tbody>
@@ -172,6 +170,7 @@
         </tbody>
       </table>
       <p>A constant 20° input error produced about 20° of pelvis heading RMSE on this motion. The next research question is how to preserve orientation accuracy when the heading estimate becomes unreliable.</p>
+      </details>
     </section>
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>

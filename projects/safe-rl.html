@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A racing copilot at Johns Hopkins: spoken cues for the driver and a physical safety filter that corrects driving commands only when needed.">
+  <meta name="description" content="Cog-SF: Cognitive Safety Filter · Racing copilot at Johns Hopkins: spoken cues for the driver and a physical safety filter that corrects driving commands only when needed.">
   <meta name="theme-color" content="#ffffff">
-  <title>A Racing Copilot at Johns Hopkins | Yanbin Wang</title>
+  <title>Cog-SF: Cognitive Safety Filter | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <script defer src="../script.js"></script>
@@ -22,69 +22,57 @@
   <main class="container subpage project-page racing-page">
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Johns Hopkins University · <a href="https://alliance-ai.cs.jhu.edu/" target="_blank" rel="noopener noreferrer">Alliance AI Lab</a> · <a href="https://lcsr.jhu.edu/" target="_blank" rel="noopener noreferrer">Laboratory for Computational Sensing and Robotics (LCSR)</a><br>Visiting Research Intern (onsite and remote) · Jul 2026 – present · Advisor: Prof. <a href="https://haiminhu.org/" target="_blank" rel="noopener noreferrer">Haimin Hu</a></p>
-    <h1>A Racing Copilot at Johns Hopkins</h1>
-    <p class="page-subtitle project-summary">Can a short spoken cue help a driver act before a safety system has to take control?</p>
-
+    <h1>Cog-SF: Cognitive Safety Filter</h1>
+    <p class="page-subtitle">A Multimodal Copilot for Trustworthy Human–Robot Teaming at the Limit</p>
+    <p class="cog-links"><a href="https://alliance-ai.cs.jhu.edu/cog-sf/">Alliance AI Lab project page ↗</a></p>
     <div class="racing-opening">
       <div>
-        <p>In simulated racing, intervening too early can interrupt a pass. Waiting too long can leave a driver with no room to avoid a collision. Our copilot can give a short spoken cue, such as “Brake now,” to help the driver respond. A separate safety filter adjusts the driver’s commands only when needed to avoid a collision.</p>
-        <p>Even a minimal correction takes some control away from the driver. We wanted to know whether a well-timed cue could let the driver make the safe move themselves.</p>
+        <p>In one of our simulator runs, a driver was closing in on another car at about 230 km/h. The driver kept accelerating until our safety filter applied the brakes.</p>
+        <p>In another run, the same driver heard “Brake now.” Seven tenths of a second later, they braked on their own. This time the filter never intervened.</p>
+        <p>We built Cog-SF to find out when a cue like that would help, and when the copilot should keep quiet.</p>
       </div>
       <figure class="racing-photo">
-        <img src="../assets/racing-simulator.webp" width="555" height="481" alt="A driver at the racing simulator with three screens, a steering wheel and pedals. A speech bubble reads “Brake now.”">
-        <figcaption>Our driving simulator at the Alliance AI Lab. The speech bubble illustrates a cue.</figcaption>
+        <a class="cog-demo" href="https://alliance-ai.cs.jhu.edu/cog-sf/static/videos/cog-sf-demo.mp4">
+          <img src="../assets/racing-simulator.webp" width="555" height="481" alt="The Alliance AI Lab racing simulator with an illustrative spoken cue.">
+          <span>▶  Watch the lab demo with sound ↗</span>
+        </a>
+        <figcaption>Simulator at the Alliance AI Lab. <a href="https://alliance-ai.cs.jhu.edu/cog-sf/static/images/hero-storyboard.png">Compare the two braking traces</a>.</figcaption>
       </figure>
     </div>
-
-    <figure class="layer-diagram" aria-labelledby="layer-diagram-title">
-      <figcaption id="layer-diagram-title">Two layers, two targets</figcaption>
-      <ol class="layer-path" role="list">
-        <li class="layer-box layer-box--cognitive"><span class="layer-tag">Cognitive layer</span><strong>Chooses when to speak and what to say</strong><small>Its target is the driver.</small></li>
-        <li class="layer-actor"><strong>Driver</strong><small>Hears the cue and decides how to respond.</small></li>
-        <li class="layer-box layer-box--physical"><span class="layer-tag">Physical layer</span><strong>Checks every driving command</strong><small>Corrects the command only if a collision would otherwise become unavoidable.</small></li>
-        <li class="layer-actor"><strong>Car</strong><small>Executes the command.</small></li>
-      </ol>
-      <p class="layer-note">A cue does not trigger braking. The physical filter runs on the driver’s commands whether or not a cue was given. The two layers also meet during training: the size of the correction the physical filter still needs is the signal used to score each cue.</p>
-    </figure>
-
-    <section aria-labelledby="layers-title">
-      <h2 id="layers-title">Why we start with the physical layer</h2>
-      <p>The research builds from the controls up, which is a different order from the one the system runs in.</p>
-      <h3>1. Physical safety: can the car still avoid a collision?</h3>
-      <p>We used Hamilton–Jacobi reachability to train safety value networks. Given the current state and the driver’s command, a network estimates whether the car could still avoid a collision afterward. When it could not, the safety filter changes the driver’s input as little as possible while enforcing the safety constraint. We trained value networks and fallback policies for single-car and multi-car racing.</p>
-      <h3>2. Cognitive safety: can a cue make the correction unnecessary?</h3>
-      <p>We simulated how drivers might respond to different cues and measured two things afterward: the largest correction the physical filter still had to apply, and the car’s progress along the track. Under similar conditions, a smaller correction means the driver took a safe action on their own. We trained multimodal models to predict these outcomes, which helps the copilot decide when to speak and what to say.</p>
-      <h3>3. What connects the two</h3>
-      <p>The physical layer gives us a way to judge a cue. A cue is useful if the driver’s response leaves the filter with less to correct without giving up progress. The cue is addressed to the driver. The filter acts on the control input.</p>
-    </section>
-
     <section aria-labelledby="contribution-title">
-      <h2 id="contribution-title">My contributions</h2>
-      <p>The two-layer system, the physical and cognitive safety studies, the driver study and the paper are team work. Within that work, two pieces are mine:</p>
-      <ul class="project-points">
-        <li><strong>GPU-parallel training.</strong> Assetto Corsa runs in real time, which made policy training slow. I proposed and built a GPU-parallel training pipeline in MuJoCo Warp. It cut safety policy training time from about three weeks to six hours. This is training time, not inference latency or the length of the full experiment.</li>
-        <li><strong>Transfer to Assetto Corsa.</strong> I designed an observation adapter so the policies and critics trained in MuJoCo run in Assetto Corsa without retraining.</li>
-      </ul>
-      <p>I also contributed to training the safety value networks, the fallback policies and the multimodal safety critic, and to implementing the safety filter.</p>
+      <h2 id="contribution-title">Training in one simulator, driving in another</h2>
+      <p>Assetto Corsa runs in real time. That made it useful for our driver study, but training a single safety policy took about three weeks. I built a GPU pipeline in MuJoCo Warp to run many simulations at once. Training took six hours.</p>
+      <p>To use the models in Assetto Corsa, I wrote an adapter that maps its observations to the inputs our policies and critics saw during training. We could then run them without retraining.</p>
+      <p>I also worked with the team on the physical safety filter and helped train the safety value networks, fallback policies and multimodal safety critic.</p>
     </section>
-
+    <section aria-labelledby="layers-title">
+      <h2 id="layers-title">Choosing a cue</h2>
+      <p>We used Hamilton–Jacobi reachability to train a model that estimates whether the car can still avoid a collision after a given command. The physical filter uses that estimate to change the driver’s input as little as safety allows.</p>
+      <p>We also used the filter to judge how much help a driver still needed after hearing a cue. For each scene and cue, we simulated ten runs and measured the largest correction the filter made in each run.</p>
+      <p>From the windshield image, vehicle state and proposed cue, one model predicts a safety score. A second predicts progress along the track, helping us choose between equally safe options.</p>
+      <p>Every 0.2 seconds the copilot decides whether to speak. The physical filter checks the driver’s commands even when the copilot stays silent.</p>
+      <a href="https://alliance-ai.cs.jhu.edu/cog-sf/#method">System diagram and cognitive reachability method ↗</a>
+    </section>
     <section aria-labelledby="results-title">
-      <h2 id="results-title">What the pilot study showed</h2>
-      <p>The two comparisons answer different questions.</p>
-      <table class="humanoid-results racing-results" aria-labelledby="results-title">
-        <thead><tr><th scope="col">Comparison</th><th scope="col">Result in an Assetto Corsa pilot study</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Full copilot vs. physical filter alone</th><td>14 of 18 drivers completed matched laps faster with the full copilot. The median time saved per driver was 20.4 s.</td></tr>
-          <tr><th scope="row">Cues chosen by our safety critic vs. cues a vision-language model chose from the same candidates</th><td>Drivers rated the critic’s cues as more helpful for safe driving. This is a subjective rating, not a collision-rate measure.</td></tr>
-        </tbody>
-      </table>
-      <h3>Paper</h3>
+      <h2 id="results-title">Pilot study with 18 drivers</h2>
+      <p>Each participant drove in Assetto Corsa under three conditions. All three used the physical filter. Drivers received either no cues, cues selected by Cog-SF, or cues chosen directly by a vision-language model from the same list.</p>
+      <dl class="cog-results">
+        <div><dt>Completion time</dt><dd><strong>14 of 18</strong> drivers completed matched laps faster with Cog-SF than with the physical filter alone. The median time saved was <strong>20.4 seconds</strong>.</dd></div>
+        <div><dt>Driving speed</dt><dd>Compared with the filter alone, the median increase in drivers’ mean speed was <strong>8.4 km/h</strong>.</dd></div>
+        <div><dt>Driver feedback</dt><dd><strong>13 of 18</strong> participants chose Cog-SF when asked which system helped them drive most safely.</dd></div>
+      </dl>
+      <p>Neither cue system showed a statistically significant change in physical interventions or vehicle contacts compared with the physical filter alone.</p>
+      <a href="https://alliance-ai.cs.jhu.edu/cog-sf/#results">Study design and full results ↗</a>
+    </section>
+      </section>
+    <section>
+      <h2>Manuscript</h2>
       <p class="paper-cite">Honghao Zhao, Siwen Hu, Botong Qu, <strong>Yanbin Wang</strong>, Donggeon David Oh, and Haimin Hu. <em>Cognitive Safety Filter: A Multimodal Copilot for Trustworthy Human–Robot Teaming at the Limit.</em> Submitted to Robotics: Science and Systems (RSS 2027).</p>
     </section>
 
     <section aria-labelledby="next-title">
-      <h2 id="next-title">The question I took into manipulation</h2>
-      <p>After each intervention, a human driver decides how to continue. An autonomous robot has to make that decision itself. I explored this in <a href="safepi.html">SafePi</a>, an independent project outside the JHU lab.</p>
+      <h2 id="next-title">Related work</h2>
+      <p>In <a href="safepi.html">SafePi</a>, I studied what happens when a robot arm has to decide for itself how to resume after a safety stop.</p>
     </section>
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>

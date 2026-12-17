@@ -37,7 +37,7 @@ const pages = [
   { title: "projects", description: "Selected robotics projects", path: "/projects/index.html" },
   { title: "competition · Autonomous driving in VEX U", description: "VEX U World Championship, localization, EKF, PROS and LemLib", path: "/competition/index.html" },
   { title: "CV", description: "Curriculum vitae PDF", path: "/cv/index.html" },
-  { title: "A racing copilot at Johns Hopkins", description: "Spoken cues, Hamilton–Jacobi safety filter, MuJoCo Warp and Assetto Corsa", path: "/projects/safe-rl.html" },
+  { title: "Cog-SF: Cognitive Safety Filter · Racing copilot at Johns Hopkins", description: "Spoken cues, Hamilton–Jacobi safety filter, MuJoCo Warp and Assetto Corsa", path: "/projects/safe-rl.html" },
   { title: "SafePi · Runtime safety filtering for VLA policies", description: "Independent project: SO-101, π0.5, RGB-D recovery, MuJoCo, Panda and AEGIS", path: "/projects/safepi.html" },
   { title: "Motion imitation on the Unitree G1", description: "Monocular video, GVHMR, BeyondMimic, Tai Chi and the Charleston, SuperMimic", path: "/projects/humanoid.html" },
   { title: "Robotic grasping", description: "RealMan RM65, RealSense D435, GraspNet and language-guided grasping", path: "/projects/grasping.html" },
@@ -106,3 +106,15 @@ document.addEventListener("keydown", (event) => {
   }
 });
 dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+
+// Preserve direct links to experiments inside collapsed sections.
+function revealStudy() {
+  const target = document.getElementById(location.hash.slice(1));
+  const study = target?.closest("details.study");
+  if (study && !study.open) {
+    study.open = true;
+    target.scrollIntoView();
+  }
+}
+window.addEventListener("hashchange", revealStudy);
+revealStudy();

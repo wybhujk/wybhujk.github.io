@@ -23,16 +23,9 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Team lead · Circuit Design and Application · Sep – Dec 2025</p>
     <h1>Vision-Guided Sweeping Robot</h1>
-    <p class="page-subtitle project-summary">How can a floor sweeper keep its wheels under feedback control while processing camera and LiDAR data?</p>
-    <p>I led the team from PCB design through assembly and floor testing. I put vision, LiDAR processing and path planning on the Raspberry Pi 5 so the STM32F407 could run the motor feedback loop independently.</p>
-    <figure class="project-flow">
-      <figcaption>Perception and motor control</figcaption>
-      <ol class="flow-row" role="list">
-        <li><strong>Sense the scene</strong><small>Process camera images and LiDAR measurements on the Raspberry Pi 5.</small></li>
-        <li><strong>Choose a motion</strong><small>Plan a path and send motion commands to the motor controller.</small></li>
-        <li><strong>Drive the wheels</strong><small>The STM32F407 closes the motor control loop.</small></li>
-      </ol>
-    </figure>
+    <p class="page-subtitle project-summary">A Raspberry Pi 5 plans the route while an STM32F407 controls the wheels.</p>
+    <p>I led the team from PCB design through assembly and floor testing. I separated camera and LiDAR processing from motor control so that the feedback loop could run independently of the time needed to process each frame.</p>
+
     <h2>Indoor floor test</h2>
     <div class="project-gallery project-gallery--video">
       <figure class="project-gallery-wide">

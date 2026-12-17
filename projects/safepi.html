@@ -23,22 +23,11 @@
   <main class="container subpage project-page safepi-page">
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Independent project · Nov 2026 – present · SO-101 in MuJoCo</p>
-    <h1>SafePi · Runtime Safety Filtering for Vision-Language-Action Policies</h1>
-    <p class="page-subtitle project-summary">A safety layer stops a robot arm mid-task. Who decides what happens next?</p>
-    <p>In our <a href="safe-rl.html">racing copilot</a> at Johns Hopkins, the driver decides how to continue after the safety filter steps in. An autonomous arm has to make that decision itself. SafePi is my independent project. It shares this question with the racing work but is not part of the JHU lab’s research.</p>
-    <p>SafePi is a safety layer that uses RGB-D images and joint feedback to check each action proposed by a frozen π0.5 vision-language-action policy. When it detects a collision risk, it pauses the SO-101 arm and triggers replanning.</p>
-
-    <figure class="project-flow" id="so101-follow-up">
-      <figcaption>How SafePi checks the SO-101</figcaption>
-      <ol class="flow-row" role="list">
-        <li><strong>Propose an action</strong><small>The frozen π0.5 policy proposes the next action from camera views and joint feedback.</small></li>
-        <li><strong>Check for collision risk</strong><small>RGB-D images and joint readings show whether the arm and the carried object have room to move.</small></li>
-        <li><strong>Pause and replan</strong><small>If an action risks a collision, the arm stops and SafePi triggers replanning.</small></li>
-      </ol>
-    </figure>
+    <h1>SafePi: Resuming a task after a safety stop</h1>
+    <p id="so101-follow-up">With the obstacles fixed in place, a simulated SO-101 arm completed all 50 pick-and-place trials. Then I let an obstacle move through its path. The arm avoided every collision, but it finished only seven of 20 trials.</p>
+    <p>I built SafePi to check the actions proposed by a vision-language-action policy. It uses RGB-D images and joint feedback to check clearance around the arm and the object it carries. If a move looks unsafe, the arm stops and replans.</p>
     <section aria-labelledby="so101-results">
-      <h2 id="so101-results">Avoiding collisions is not the same as finishing</h2>
-      <p>In MuJoCo, the arm completed all <strong>50</strong> pick-and-place trials across five static layouts. When an obstacle entered its path and kept moving, the arm repeatedly stopped and replanned. It avoided collisions but completed the task in only <strong>7 of 20</strong> trials.</p>
+      <h2 id="so101-results">Pick-and-place trials in MuJoCo</h2>
       <table class="safepi-results so101-table" aria-label="SO-101 simulation results by test condition">
         <thead><tr><th scope="col">MuJoCo condition</th><th scope="col">Completed</th></tr></thead>
         <tbody>
@@ -50,14 +39,12 @@
     </section>
 
     <section aria-labelledby="next-question">
-      <h2 id="next-question">The question I want to study next</h2>
-      <p>Each stop was reasonable on its own. Together, the stops and replans kept the arm from finishing. A safety mechanism also has to preserve the robot’s ability to complete the task.</p>
-      <p>I would like to use motion prediction to decide when an intervention is needed, when it is safe to resume, and which safe path is most likely to complete the task. Could a robot anticipate which plans are likely to trigger repeated interventions and choose one that lets it finish safely?</p>
+      <p id="next-question">By the time the arm had a new plan, the obstacle had moved again. The filter would often stop the next attempt too. I want to test whether predicting the obstacle’s motion helps the arm decide when to wait and when to move.</p>
     </section>
 
     <section aria-labelledby="gripper-test">
-      <h2 id="gripper-test">What a lost grasp looks like</h2>
-      <p>These clips show an earlier static test with the same starting seed. They isolate the effect of fingertip geometry during a stop.</p>
+    <h2 id="gripper-test">Losing the grip during a pause</h2>
+      <p>In a separate test with static obstacles, I changed the fingertip pads and repeated the same trial with the same random seed. Watch the cube when the gripper stops.</p>
       <div class="project-gallery project-gallery--video safepi-so101">
         <figure>
           <video controls playsinline preload="none" width="640" height="540" poster="../assets/safepi/so101-recovery.webp" aria-label="Simulated SO-101 stops, recovers, and places the cube with extended fingertip pads">
@@ -76,7 +63,8 @@
       </div>
     </section>
 
-    <h2 id="panda-study">Earlier study · Franka Panda in SafeLIBERO</h2>
+    <details class="study" id="panda-study">
+      <summary>Earlier study · Franka Panda in SafeLIBERO</summary>
     <p>Before testing the SO-101, I studied a different failure on a simulated Panda. A filter could keep the gripper clear of a bottle yet leave it unable to reach a carton.</p>
     <p><a href="#failure-analysis">Watch the comparison</a> · <a href="#matched-trials">Compare four controllers</a></p>
     <figure class="safepi-flow safepi-problem" aria-labelledby="safepi-problem-title">
@@ -169,6 +157,7 @@
       <p>Built on the frozen <a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener noreferrer">OpenPI π0.5 LIBERO checkpoint</a> and <a href="https://github.com/THU-RCSCT/vlsa-aegis" target="_blank" rel="noopener noreferrer">AEGIS / SafeLIBERO</a>.</p>
     </section>
 
+    </details>
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>
 </body>

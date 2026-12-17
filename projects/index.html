@@ -20,79 +20,71 @@
     </nav>
   </div></header>
   <main class="container subpage projects-page">
-    <h1>projects</h1>
-    <p class="page-subtitle">Research, competition, independent projects and coursework.</p>
+    <h1>Projects</h1>
+
     <div class="project-grid">
       <article class="project-card" id="safe-rl">
         <div class="project-media project-media--photo"><img src="../assets/racing-simulator.webp" width="555" height="481" alt="A driver at the racing simulator with a “Brake now” speech bubble"></div>
         <div class="project-content">
-          <h2>A Racing Copilot at Johns Hopkins</h2>
+          <h2><a href="safe-rl.html">Cog-SF: Cognitive Safety Filter</a></h2>
           <p class="project-role">Alliance AI Lab, Johns Hopkins University · Jul 2026 – present</p>
-          <p>Our copilot gives drivers spoken cues like “Brake now.” A physical safety filter adjusts their inputs only when needed to avoid a collision. I built a GPU pipeline that reduced policy training time from about three weeks to six hours.</p>
-          <a class="project-more" href="safe-rl.html" target="_blank" rel="noopener" aria-label="View A Racing Copilot at Johns Hopkins (opens in a new tab)">View project ↗</a>
+          <p>Cog-SF gives drivers spoken cues before a physical safety filter needs to intervene. I reduced policy training time from about three weeks to six hours and transferred the trained models to Assetto Corsa.</p>
         </div>
       </article>
       <article class="project-card" id="vex">
         <div class="project-media project-media--photo"><img src="../assets/vex-field-2026.webp" width="960" height="540" alt="VEX U competition field with the CQU robot, April 2026"></div>
         <div class="project-content">
-          <h2>Autonomous Driving in VEX U</h2>
-          <p class="project-role">Electrical &amp; Controls Team Lead · CQU VEX U Robotics Team · 2024 – 2026</p>
+          <h2><a href="../competition/index.html">Autonomous Driving in VEX U</a></h2>
+          <p class="project-role">CQU VEX U · Controls team member, 2024–2025 · Team lead, 2025–2026</p>
           <p>I led the development of a localization system that helped our robot time each action on the field. Our team won its division at the 2026 VEX U World Championship.</p>
-          <a class="project-more" href="../competition/index.html">VEX U competition and videos →</a>
         </div>
       </article>
       <article class="project-card" id="humanoid">
         <div class="project-media project-media--photo"><img src="../assets/demos/g1-tai-chi.webp" width="960" height="540" alt="Unitree G1 performing Tai Chi in simulation"></div>
         <div class="project-content">
-          <h2>Motion Imitation on the Unitree G1</h2>
+          <h2><a href="humanoid.html">Motion Imitation on the Unitree G1</a></h2>
           <p class="project-role">Embodied Intelligence Laboratory, CQU · Sep 2025 – Jun 2026</p>
           <p>I trained the G1 to imitate human motion from a single video. The physical robot performed Tai Chi and the Charleston for over 30 seconds each without falling.</p>
-          <a class="project-more" href="humanoid.html" target="_blank" rel="noopener" aria-label="View Motion Imitation on the Unitree G1 (opens in a new tab)">View project ↗</a>
         </div>
       </article>
       <article class="project-card" id="safepi">
         <div class="project-media project-media--photo"><img src="../assets/safepi/so101-recovery.webp" width="640" height="540" alt="Simulated SO-101 arm in the cube placement task"></div>
         <div class="project-content">
-          <h2>SafePi · Runtime Safety Filtering for Vision-Language-Action Policies</h2>
+          <h2><a href="safepi.html">SafePi · Runtime Safety Filtering for Vision-Language-Action Policies</a></h2>
           <p class="project-role">Independent project · Nov 2026 – present</p>
           <p>A safety layer checks each action a frozen π0.5 policy proposes and pauses the simulated SO-101 arm when it detects a collision risk. With a moving obstacle, the arm avoided collisions but finished only 7 of 20 trials.</p>
-          <a class="project-more" href="safepi.html" target="_blank" rel="noopener" aria-label="View SafePi · Runtime Safety Filtering for Vision-Language-Action Policies (opens in a new tab)">View project ↗</a>
         </div>
       </article>
       <article class="project-card" id="grasping">
         <div class="project-media project-media--photo project-media--portrait"><img src="../assets/grasp-robot.webp" width="1179" height="1334" alt="Robot arm grasping a banana in a tabletop test"></div>
         <div class="project-content">
-          <h2>Language-Guided Grasping in Clutter</h2>
+          <h2><a href="grasping.html">Language-Guided Grasping in Clutter</a></h2>
           <p class="project-role">Institute of System Intelligence and Control, CQU · Mar – Aug 2025</p>
           <p>Qwen2.5-VL picks out the requested object and GraspNet proposes 6-DoF grasps for a RealMan RM65. The system succeeded in 90% of 50 language-guided trials in cluttered scenes.</p>
-          <a class="project-more" href="grasping.html" target="_blank" rel="noopener" aria-label="View Language-Guided Grasping in Clutter (opens in a new tab)">View project ↗</a>
         </div>
       </article>
       <article class="project-card" id="sweeper">
         <div class="project-media project-media--photo project-media--portrait"><img src="../assets/sweeper.webp" width="1050" height="1400" alt="Autonomous sweeping robot prototype with electronics and sensor hardware"></div>
         <div class="project-content">
-          <h2>Vision-Guided Sweeping Robot</h2>
+          <h2><a href="sweeper.html">Vision-Guided Sweeping Robot</a></h2>
           <p class="project-role">Team lead · Circuit Design and Application · Sep – Dec 2025</p>
           <p>I led the build from PCB design to floor tests. A Raspberry Pi 5 plans motion from camera and LiDAR data while an STM32F407 controls the wheels.</p>
-          <a class="project-more" href="sweeper.html" target="_blank" rel="noopener" aria-label="View Vision-Guided Sweeping Robot (opens in a new tab)">View project ↗</a>
         </div>
       </article>
       <article class="project-card" id="balancing">
         <div class="project-media project-media--photo project-media--portrait"><img src="../assets/self-balancing.webp" width="1050" height="1400" alt="Two-wheeled self-balancing robot prototype"></div>
         <div class="project-content">
-          <h2>FOC-Based Self-Balancing Wheel-Legged Robot</h2>
+          <h2><a href="balancing.html">FOC-Based Self-Balancing Wheel-Legged Robot</a></h2>
           <p class="project-role">Independent engineering project · Feb – Jun 2025</p>
-          <p>Two STM32 boards split the work: one balances on IMU pitch and levels the legs on roll, the other runs FOC motor control. Pitch stayed within 1° under disturbances.</p>
-          <a class="project-more" href="balancing.html" target="_blank" rel="noopener" aria-label="View FOC-Based Self-Balancing Wheel-Legged Robot (opens in a new tab)">View project ↗</a>
+          <p>One STM32 board controls balance and leg height. A second runs the motor control loops. Pitch stayed within 1° under disturbances.</p>
         </div>
       </article>
       <article class="project-card" id="mobile-manipulation">
         <div class="project-media project-media--photo"><img src="../assets/mobile-manipulation.webp" width="850" height="454" alt="Mobile robot testing object manipulation and navigation on a marked course"></div>
         <div class="project-content">
-          <h2>Robot Arm and Mobile Robot Control</h2>
+          <h2><a href="mobile-manipulation.html">Robot Arm and Mobile Robot Control</a></h2>
           <p class="project-role">Team member · Earlier coursework · Foundations of Robotics · 2024</p>
-          <p>My part was the arm’s vision-based grasping: camera detection and closed-form inverse kinematics.</p>
-          <a class="project-more" href="mobile-manipulation.html" target="_blank" rel="noopener" aria-label="View Robot Arm and Mobile Robot Control (opens in a new tab)">View project ↗</a>
+          <p>I used a camera to locate the object and solved the arm’s inverse kinematics to position the gripper.</p>
         </div>
       </article>
     </div>
