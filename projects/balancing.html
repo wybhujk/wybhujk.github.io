@@ -23,7 +23,7 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Independent engineering project · Feb – Jun 2025</p>
     <h1>FOC-Based Self-Balancing Wheel-Legged Robot</h1>
-    <p class="page-subtitle project-summary">The wheels move under the robot as it tips forward. The legs adjust to keep the body level as it leans sideways.</p>
+    <p class="page-subtitle project-summary">The robot uses wheel motion to correct pitch and adjusts leg height to correct roll.</p>
     <p>I developed a dual-STM32 control architecture that separates balance and leg control from the motor drive. The main board uses IMU pitch for balance and roll for leg leveling. Inverse kinematics converts the requested leg positions to servo angles. The driver board runs field-oriented control (FOC) with position, velocity and current loops. Under disturbances, pitch stayed within <strong>1°</strong>.</p>
 
     <h2>Testing sensor and radio faults</h2>

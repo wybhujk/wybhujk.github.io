@@ -23,7 +23,7 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Institute of System Intelligence and Control, School of Automation, CQU · Mar – Aug 2025 · Advisor: Prof. Gangshan Jing</p>
     <h1>Language-Guided Grasping in Clutter</h1>
-    <p class="page-subtitle project-summary">A robot can find a good grasp on the wrong object. My goal was to make the RM65 pick the item named in a written instruction, even when other objects crowded the gripper.</p>
+    <p class="page-subtitle project-summary">The RealMan RM65 selects and grasps an object named in a written instruction, even when several objects are close together.</p>
     <p>I used Qwen2.5-VL to identify the requested object and GraspNet to generate 6-DoF grasp poses. I calibrated the RealSense D435 relative to the arm, transformed each pose into the robot’s base frame and checked the approach for collisions.</p>
     <p>In <strong>50 language-guided grasping trials</strong> with randomized object layouts, the system succeeded <strong>90%</strong> of the time.</p>
     <p class="study-note">In a separate test, the original GraspNet system could pick any object and succeeded in 75% of trials. The tasks used different success criteria.</p>
@@ -36,7 +36,7 @@
       </ol>
     </figure>
     <h2>What the planner sees</h2>
-    <p>The target mask identifies which points belong to the object. The rest of the scene still matters because the fingers need room to close. I used the depth image to check that clearance before sending a grasp to the arm.</p>
+    <p>I used the target mask to locate the object and the surrounding depth measurements to check that the gripper had room to close.</p>
     <div class="project-gallery project-gallery--grasp">
       <figure><img src="../assets/grasp-detection.webp" width="640" height="480" alt="Detected banana with bounding box"><figcaption>Target detection</figcaption></figure>
       <figure><img src="../assets/grasp-mask.webp" width="640" height="480" alt="Segmentation mask of the target banana"><figcaption>Target segmentation</figcaption></figure>

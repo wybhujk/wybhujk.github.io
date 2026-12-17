@@ -27,9 +27,9 @@
     <p class="cog-links"><a href="https://alliance-ai.cs.jhu.edu/cog-sf/">Alliance AI Lab project page ↗</a></p>
     <div class="racing-opening">
       <div>
-        <p>In one of our simulator runs, a driver was closing in on another car at about 230 km/h. The driver kept accelerating until our safety filter applied the brakes.</p>
-        <p>In another run, the same driver heard “Brake now.” Seven tenths of a second later, they braked on their own. This time the filter never intervened.</p>
-        <p>We built Cog-SF to find out when a cue like that would help, and when the copilot should keep quiet.</p>
+        <p>In two simulator runs, the same driver approached another car at about 230 km/h. With the physical safety filter alone, the driver kept accelerating until the filter applied the brakes.</p>
+        <p>With Cog-SF, the driver braked 0.7 seconds after hearing “Brake now.” The physical filter made no correction.</p>
+        <p>Cog-SF uses the driving scene and the driver’s actions to decide whether to give a spoken cue and which cue to use.</p>
       </div>
       <figure class="racing-photo">
         <a class="cog-demo" href="https://alliance-ai.cs.jhu.edu/cog-sf/static/videos/cog-sf-demo.mp4">
@@ -41,7 +41,7 @@
     </div>
     <section aria-labelledby="contribution-title">
       <h2 id="contribution-title">Training in one simulator, driving in another</h2>
-      <p>Assetto Corsa runs in real time. That made it useful for our driver study, but training a single safety policy took about three weeks. I built a GPU pipeline in MuJoCo Warp to run many simulations at once. Training took six hours.</p>
+      <p>Training a safety policy in Assetto Corsa took about three weeks because the simulator runs in real time. I built a parallel training pipeline in MuJoCo Warp that reduced training time to six hours.</p>
       <p>To use the models in Assetto Corsa, I wrote an adapter that maps its observations to the inputs our policies and critics saw during training. We could then run them without retraining.</p>
       <p>I also worked with the team on the physical safety filter and helped train the safety value networks, fallback policies and multimodal safety critic.</p>
     </section>

@@ -26,7 +26,7 @@
 
     <div class="competition-opening">
       <div class="competition-intro">
-        <p>I led the development of a localization system for our competition robot and mentored eight new teammates. Our autonomous task success rate rose from <strong>about 50% to over 90%</strong>.</p>
+        <p>I led the development of our robot’s localization system. Our autonomous task success rate rose from <strong>about 50% to over 90%</strong>.</p>
         <p><strong>Electrical &amp; Controls Team Lead</strong><br>Sep 2025 – May 2026</p>
         <p><strong>Electrical &amp; Controls Team Member</strong><br>Sep 2024 – Aug 2025</p>
         <p class="competition-techline">C++ on PROS <span>·</span> LemLib</p>
@@ -64,8 +64,8 @@
       <h2 id="problem-title">Wheel slip at the 2025 championship</h2>
       <div class="racing-opening">
         <div>
-          <p>At the 2025 World Championship, we faced a tradeoff we rarely saw in the lab. If our robot slowed down to collect a game piece, another robot could get there first. At higher speeds, slight wheel slip or a bump could make it miss the pickup.</p>
-          <p>Our autonomous routine relied on preset distances and turn angles. When the wheels slipped, the motor encoders overestimated the distance traveled, so the robot started a pickup too soon.</p>
+          <p>At the 2025 World Championship, our robot had to reach game pieces ahead of other teams. At higher speeds, wheel slip made pickups less reliable.</p>
+          <p>The controller used motor encoders to estimate distance. When the wheels slipped, the robot could start a pickup before reaching the game piece.</p>
           <p>After the championship, I proposed combining tracking-wheel odometry and inertial measurements in an extended Kalman filter. I rewrote the controller so that the robot started each action when it reached the right position and heading.</p>
         </div>
         <figure class="racing-photo">
@@ -78,13 +78,13 @@
     <section class="competition-section" aria-labelledby="software-title">
       <h2 id="software-title">On the field</h2>
       <p>Our two tracking wheels sit at ±45°. To estimate how far the robot traveled, I subtracted the wheel motion caused by turns and calibrated each translation axis separately. The same code ran on both alliances’ routes and in Robot Skills.</p>
-      <p>Once we could tell where the robot was, we could start collecting game pieces while it was still moving. Running those actions together cut the time for the same routine by 60%.</p>
-      <p>A teammate worked out how to sort game pieces by color. The robot takes six readings as a piece enters the intake and ejects the opposing team’s pieces. I used motor torque to detect jams and start a timed recovery. Interruptions dropped from nine to two in 30 trials per configuration.</p>
+      <p>Using position and heading to trigger actions let the robot collect game pieces while moving. This reduced the duration of the same routine by 60%.</p>
+      <p>The intake uses six color readings to identify and eject opposing game pieces. I added torque-based jam detection and automatic recovery, reducing interruptions from nine to two across 30 trials per configuration.</p>
     </section>
 
     <section class="competition-section" aria-labelledby="localization-videos-title">
       <h2 id="localization-videos-title">Localization on the field</h2>
-      <p>In a 60-second autonomous run on a 3.66 m square field, the robot finished within 10 cm of its intended endpoint. The videos show two seasons under different conditions, so they illustrate the change in approach without measuring it.</p>
+      <p>In a 60-second autonomous run on a 3.66 m square field, the robot finished within 10 cm of its target. The two videos show different competition seasons under different field conditions.</p>
       <div class="project-gallery project-gallery--video">
         <figure>
           <video controls playsinline preload="none" poster="../assets/demos/vex-localization-2024.webp" aria-label="December 2024 VEX demo before field-relative localization">

@@ -24,8 +24,8 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Independent project · Nov 2026 – present · SO-101 in MuJoCo</p>
     <h1>SafePi: Resuming a task after a safety stop</h1>
-    <p id="so101-follow-up">With the obstacles fixed in place, a simulated SO-101 arm completed all 50 pick-and-place trials. Then I let an obstacle move through its path. The arm avoided every collision, but it finished only seven of 20 trials.</p>
-    <p>I built SafePi to check the actions proposed by a vision-language-action policy. It uses RGB-D images and joint feedback to check clearance around the arm and the object it carries. If a move looks unsafe, the arm stops and replans.</p>
+    <p id="so101-follow-up">In MuJoCo, the SO-101 arm completed all 50 pick-and-place trials with static obstacles. With a moving obstacle, it avoided collisions in all 20 trials but completed only seven.</p>
+    <p>SafePi uses RGB-D images and joint feedback to check each action proposed by a vision-language-action policy. If the arm or the object it carries risks hitting an obstacle, the system pauses the arm and triggers replanning.</p>
     <section aria-labelledby="so101-results">
       <h2 id="so101-results">Pick-and-place trials in MuJoCo</h2>
       <table class="safepi-results so101-table" aria-label="SO-101 simulation results by test condition">
@@ -39,12 +39,12 @@
     </section>
 
     <section aria-labelledby="next-question">
-      <p id="next-question">By the time the arm had a new plan, the obstacle had moved again. The filter would often stop the next attempt too. I want to test whether predicting the obstacle’s motion helps the arm decide when to wait and when to move.</p>
+      <p id="next-question">As the obstacle moved, the filter repeatedly rejected new plans. I want to test whether predicting the obstacle’s motion can help the arm resume safely with fewer interruptions.</p>
     </section>
 
     <section aria-labelledby="gripper-test">
     <h2 id="gripper-test">Losing the grip during a pause</h2>
-      <p>In a separate test with static obstacles, I changed the fingertip pads and repeated the same trial with the same random seed. Watch the cube when the gripper stops.</p>
+      <p>These two trials used the same initial seed and static obstacles. The cube slipped with the standard gripper but stayed in place with extended fingertip pads.</p>
       <div class="project-gallery project-gallery--video safepi-so101">
         <figure>
           <video controls playsinline preload="none" width="640" height="540" poster="../assets/safepi/so101-recovery.webp" aria-label="Simulated SO-101 stops, recovers, and places the cube with extended fingertip pads">
@@ -65,7 +65,7 @@
 
     <details class="study" id="panda-study">
       <summary>Earlier study · Franka Panda in SafeLIBERO</summary>
-    <p>Before testing the SO-101, I studied a different failure on a simulated Panda. A filter could keep the gripper clear of a bottle yet leave it unable to reach a carton.</p>
+    <p>In an earlier simulation with a Franka Panda, the gripper avoided a nearby bottle but often stopped short of the carton.</p>
     <p><a href="#failure-analysis">Watch the comparison</a> · <a href="#matched-trials">Compare four controllers</a></p>
     <figure class="safepi-flow safepi-problem" aria-labelledby="safepi-problem-title">
       <figcaption id="safepi-problem-title">Why the original SafePi controller stalled</figcaption>

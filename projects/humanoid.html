@@ -23,7 +23,7 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Embodied Intelligence Laboratory, Chongqing University · Sep 2025 – Jun 2026 · Advisors: Prof. Can Pu and Prof. Chuanyu Yang</p>
     <h1>Motion Imitation on the Unitree G1</h1>
-    <p>I started with a video of a person moving and trained a Unitree G1 to follow the motion. On the physical robot, both the Tai Chi and Charleston routines ran for over 30 seconds without a fall.</p>
+    <p>I trained a Unitree G1 to imitate human motion from a single RGB video. On the physical robot, the Tai Chi and Charleston routines each lasted over 30 seconds without a fall.</p>
     <p><a href="#simulation-demos">Simulation videos</a> · <a href="#original-pipeline">Video to robot</a> · <a href="#balance">Balance control</a> · <a href="#project-update">Heading error study</a></p>
 
     <section aria-labelledby="g1-demo-title" id="simulation-demos">
@@ -57,7 +57,7 @@
       <h2 id="original-pipeline-title">From one video to the robot</h2>
       <figure class="project-wide-figure"><a href="../assets/g1-pipeline.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/g1-pipeline.webp" width="1400" height="265" loading="lazy" alt="Pipeline from RGB video through SMPL motion reconstruction, G1 retargeting, and imitation policy training"></a><figcaption>Video reconstruction → motion retargeting → imitation policy.</figcaption></figure>
       <p>GVHMR reconstructs the performer’s 3D pose and root motion in world coordinates from a monocular clip. GMR then uses constrained inverse kinematics to adapt the SMPL poses to the G1’s joint limits and body proportions, producing a pelvis pose and 29 joint angles per frame. The maximum end-effector position error stayed below 5 cm during 30 Hz kinematic playback.</p>
-      <p>I resampled the reference and computed body-link poses from the joint trajectories. These targets trained a BeyondMimic-based tracking policy with PPO in 4,096 parallel Isaac Lab environments, with randomized disturbances during training.</p>
+      <p>I resampled the joint trajectories and computed reference poses for each body segment. I then trained a tracking policy with PPO in 4,096 parallel Isaac Lab environments, introducing random disturbances during training.</p>
       <div class="project-gallery project-gallery--video">
         <figure><video controls playsinline preload="none" poster="../assets/g1-reconstruction.webp" aria-label="Monocular human motion reconstruction demonstration"><source src="../assets/g1-reconstruction.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption><span class="media-label">Reconstruction</span>Monocular motion reconstruction.</figcaption></figure>
         <figure><video controls playsinline preload="none" poster="../assets/g1-simulation.webp" aria-label="Earlier G1 motion imitation policy in simulation"><source src="../assets/g1-simulation.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption><span class="media-label">Simulation</span>An earlier G1 policy.</figcaption></figure>
@@ -66,9 +66,9 @@
 
     <section class="humanoid-section" id="balance" aria-labelledby="balance-title">
       <h2 id="balance-title">Keeping balance during weight shifts</h2>
-      <p>Small errors in position mattered more than I expected. If the G1 drifted a little, trying to pull every limb back to its original position could tip the robot over, even when the reference pose respected every joint limit.</p>
+      <p>After a small drift, the G1 could lose its balance trying to realign every limb with the reference motion, even when the reference poses satisfied all joint limits.</p>
       <p>I used the torso as a reference. The reward measured its position and orientation in world coordinates and the other body parts relative to it. This let the G1 correct its drift gradually while keeping the shape of the movement.</p>
-      <p>Some of the hardest weight shifts lasted only a moment. I split each routine into roughly one-second segments and started more training episodes in the segments with high failure rates.</p>
+      <p>To improve tracking during rapid weight shifts, I divided each routine into roughly one-second segments and started more training episodes in segments with high failure rates.</p>
       <p>The tracking policy builds on <a href="https://github.com/HybridRobotics/whole_body_tracking" target="_blank" rel="noopener noreferrer">BeyondMimic</a>.</p>
     </section>
 
@@ -82,7 +82,7 @@
         <h2 id="project-update-title">Follow-up study in simulation · SuperMimic</h2>
         <time datetime="2026-11">November 2026</time>
       </div>
-      <p>In a separate simulation study, I trained a controller with SuperMimic on a 33.2-second Tai Chi clip. It finished all 165 heading tests, yet a 20° input offset produced roughly 20° of heading error. That gap is why I measured tracking error alongside completion.</p>
+      <p>I trained a SuperMimic controller on a 33.2-second Tai Chi clip. It completed all 165 simulation trials, but a 20° offset in the heading input produced about 20° of heading error.</p>
       <details class="study"><summary>View SuperMimic experiments, video and error analysis</summary>
 
       <div class="project-gallery project-gallery--video humanoid-comparison" id="closed-loop-demo">
@@ -169,7 +169,7 @@
           <tr><th scope="row">Drift from 0° to ±20°</th><td>30 / 30</td><td>11.1–11.6°</td></tr>
         </tbody>
       </table>
-      <p>A constant 20° input error produced about 20° of pelvis heading RMSE on this motion. The next research question is how to preserve orientation accuracy when the heading estimate becomes unreliable.</p>
+      <p>The controller completed the routine despite the heading error. Completion alone therefore missed a substantial loss of tracking accuracy.</p>
       </details>
     </section>
   </main>
