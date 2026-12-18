@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Foundation of Robotics coursework on camera-guided grasping and STM32 mobile robot control.">
+  <meta name="description" content="A mobile robot follows a marked course and uses a camera to locate and grasp objects. Watch the 10× demonstration.">
   <meta name="theme-color" content="#ffffff">
-  <title>Robot Arm and Mobile Robot Control | Yanbin Wang</title>
+  <title>Mobile Manipulation | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <script defer src="../script.js"></script>
@@ -21,14 +21,25 @@
   </div></header>
   <main class="container subpage project-page">
     <a class="project-back" href="index.html">← All projects</a>
-    <p class="project-role">Team member · Earlier coursework · Foundations of Robotics · 2024</p>
-    <h1>Robot Arm and Mobile Robot Control</h1>
-    <p class="page-subtitle project-summary">A Foundations of Robotics course project on camera-guided grasping and embedded navigation.</p>
-    <p>I developed the arm’s vision-based grasping system, using a camera to locate the target and closed-form inverse kinematics to compute joint angles. My teammates worked on line following and obstacle response for the mobile robot.</p>
-    <figure class="project-wide-figure project-lead-photo">
-      <img src="../assets/mobile-manipulation.webp" width="850" height="454" alt="Robot prototype on a marked course">
-      <figcaption>Course project test setup.</figcaption>
-    </figure>
+    <p class="project-role">Foundations of Robotics · Chongqing University · 2024</p>
+    <h1>Mobile Manipulation</h1>
+    <div class="manipulation-demo">
+      <div>
+        <p>Our robot followed a black line around a course and used a camera to locate objects for pickup.</p>
+        <p>I developed the grasping system, using the target’s position in the camera image and closed-form inverse kinematics to calculate the arm’s joint angles. My teammates worked on line following and obstacle response.</p>
+      </div>
+      <figure class="project-wide-figure">
+        <video controls playsinline preload="none" width="540" height="720" poster="../assets/demos/mobile-manipulation.webp" aria-label="Mobile robot following a line and picking up objects, shown at ten times normal speed">
+          <source src="../assets/demos/mobile-manipulation.mp4" type="video/mp4">
+          <a href="../assets/demos/mobile-manipulation.mp4">Open the demonstration video</a>
+        </video>
+        <figcaption>Line following and grasping · 10× speed · 1:30</figcaption>
+      </figure>
+      <figure class="project-wide-figure">
+        <img src="../assets/mobile-manipulation.webp" width="850" height="454" alt="The gripper reaches for a block beside the black line on the course">
+        <figcaption>The robot at a pickup point.</figcaption>
+      </figure>
+    </div>
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>
 </body>

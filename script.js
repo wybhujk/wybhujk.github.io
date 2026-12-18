@@ -40,10 +40,9 @@ const pages = [
   { title: "Cog-SF: Cognitive Safety Filter · Racing copilot at Johns Hopkins", description: "Spoken cues, Hamilton–Jacobi safety filter, MuJoCo Warp and Assetto Corsa", path: "/projects/safe-rl.html" },
   { title: "SafePi · Runtime safety filtering for VLA policies", description: "Independent project: SO-101, π0.5, RGB-D recovery, MuJoCo, Panda and AEGIS", path: "/projects/safepi.html" },
   { title: "Motion imitation on the Unitree G1", description: "Monocular video, GVHMR, BeyondMimic, Tai Chi and the Charleston, SuperMimic", path: "/projects/humanoid.html" },
-  { title: "Robotic grasping", description: "RealMan RM65, RealSense D435, GraspNet and language-guided grasping", path: "/projects/grasping.html" },
   { title: "Autonomous sweeping robot", description: "STM32 and Raspberry Pi 5 mobile robotics", path: "/projects/sweeper.html" },
   { title: "FOC-based self-balancing robot", description: "Wheel-legged robot, dual STM32, FOC, IMU, PID and feedback faults", path: "/projects/balancing.html" },
-  { title: "Robot arm and mobile robot control", description: "Camera-guided grasping, arm kinematics, and STM32 navigation", path: "/projects/mobile-manipulation.html" },
+  { title: "Mobile Manipulation", description: "Line following, camera-guided grasping, arm kinematics and STM32 navigation · Video", path: "/projects/mobile-manipulation.html" },
   { title: "Teaching and mentoring", description: "Teaching assistant for Advanced Robotics; mentoring new VEX U members", path: "/index.html#leadership" },
 ];
 
