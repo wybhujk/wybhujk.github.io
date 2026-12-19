@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SafePi: a runtime safety layer that checks a frozen π0.5 policy’s actions on a simulated SO-101 arm, and why avoiding collisions is not enough to finish the task.">
   <meta name="theme-color" content="#ffffff">
-  <title>SafePi · Runtime Safety Filtering for Vision-Language-Action Policies | Yanbin Wang</title>
+  <title>SafePi: Runtime Safety Filtering for Vision-Language-Action Policies | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="safepi.css">
@@ -22,30 +22,26 @@
   </div></header>
   <main class="container subpage project-page safepi-page">
     <a class="project-back" href="index.html">← All projects</a>
-    <p class="project-role">Independent project · Nov 2026 – present · SO-101 in MuJoCo</p>
-    <h1>SafePi: Resuming a task after a safety stop</h1>
-    <p id="so101-follow-up">In MuJoCo, the SO-101 arm completed all 50 pick-and-place trials with static obstacles. With a moving obstacle, it avoided collisions in all 20 trials but completed only seven.</p>
-    <p>SafePi uses RGB-D images and joint feedback to check each action proposed by a vision-language-action policy. If the arm or the object it carries risks hitting an obstacle, the system pauses the arm and triggers replanning.</p>
+    <p class="project-role">Independent project · Nov 2026 – present</p>
+    <h1>SafePi: Runtime Safety Filtering for Vision-Language-Action Policies</h1>
+    <p id="so101-follow-up">I built SafePi to check the actions proposed by a vision-language-action (VLA) policy. It uses RGB-D images and joint feedback to detect when the arm or an object it carries might hit an obstacle. If it detects a risk, it pauses the arm and triggers replanning.</p>
     <section aria-labelledby="so101-results">
-      <h2 id="so101-results">Pick-and-place trials in MuJoCo</h2>
+      <h2 id="so101-results">SO-101 trials in MuJoCo</h2>
+      <p>I compared pick-and-place success rates with static and moving obstacles. I used the <a href="https://huggingface.co/ViVi-AI/pi05_so101_pick_place" target="_blank" rel="noopener noreferrer">ViVi-AI π0.5 checkpoint</a> and kept the policy backbone frozen.</p>
       <table class="safepi-results so101-table" aria-label="SO-101 simulation results by test condition">
-        <thead><tr><th scope="col">MuJoCo condition</th><th scope="col">Completed</th></tr></thead>
+        <thead><tr><th scope="col">Test condition</th><th scope="col">Tasks completed</th></tr></thead>
         <tbody>
           <tr><th scope="row">Five static layouts</th><td>50/50</td></tr>
-          <tr><th scope="row">Obstacle enters the path and keeps moving</th><td>7/20, no collisions</td></tr>
+          <tr><th scope="row">A moving obstacle entered the arm’s path</th><td>7/20</td></tr>
         </tbody>
       </table>
-      <p>These results cover simulation only. The policy uses the <a href="https://huggingface.co/ViVi-AI/pi05_so101_pick_place" target="_blank" rel="noopener noreferrer">ViVi-AI π0.5 checkpoint</a> with its backbone kept frozen.</p>
-    </section>
-
-    <section aria-labelledby="next-question">
-      <p>As the obstacle moved, the filter repeatedly rejected new plans.</p>
-      <p id="next-question"><strong>Future work:</strong> Motion prediction for safe task resumption with fewer interruptions.</p>
+      <p>The arm avoided collisions in all 20 trials with a moving obstacle. As the obstacle moved, the filter repeatedly rejected new plans, so the arm often stopped before it could finish the task.</p>
+      <p id="next-question">I want to test whether predicting the obstacle’s motion can help the arm decide when to pause and when it can safely resume.</p>
     </section>
 
     <section aria-labelledby="gripper-test">
-    <h2 id="gripper-test">Losing the grip during a pause</h2>
-      <p>These two trials used the same initial seed and static obstacles. The cube slipped with the standard gripper but stayed in place with extended fingertip pads.</p>
+      <h2 id="gripper-test">Can the gripper hold the cube through a pause?</h2>
+      <p>These two simulations used the same initial seed and static obstacles. I compared the standard gripper with one fitted with extended fingertip pads.</p>
       <div class="project-gallery project-gallery--video safepi-so101">
         <figure>
           <video controls playsinline preload="none" width="640" height="540" poster="../assets/safepi/so101-recovery.webp" aria-label="Simulated SO-101 stops, recovers, and places the cube with extended fingertip pads">
@@ -65,8 +61,8 @@
     </section>
 
     <details class="study" id="panda-study">
-      <summary>Earlier study · Franka Panda in SafeLIBERO</summary>
-    <p>In an earlier simulation with a Franka Panda, the gripper avoided a nearby bottle but often stopped short of the carton.</p>
+      <summary>Earlier experiments with the Franka Panda in SafeLIBERO</summary>
+    <p>Before the SO-101 trials, I studied a different failure in SafeLIBERO. The Panda avoided a stationary bottle but often stopped short of grasping the carton. The results below cover only this earlier task.</p>
     <p><a href="#failure-analysis">Watch the comparison</a> · <a href="#matched-trials">Compare four controllers</a></p>
     <figure class="safepi-flow safepi-problem" aria-labelledby="safepi-problem-title">
       <figcaption id="safepi-problem-title">Why the original SafePi controller stalled</figcaption>
