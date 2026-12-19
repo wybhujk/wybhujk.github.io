@@ -25,6 +25,7 @@
     <h1>Motion Imitation on the Unitree G1</h1>
     <p>I trained the G1 to imitate motion from a single video. On hardware, it performed Tai Chi and the Charleston for over 30 seconds each without falling.</p>
 
+    <nav class="study-links" aria-label="G1 project sections"><a href="#simulation-demos">Simulation videos</a> · <a href="#balance">Balance control</a> · <a href="#hardware">Hardware transfer</a></nav>
     <section class="humanoid-section" id="original-pipeline" aria-labelledby="original-pipeline-title">
       <h2 id="original-pipeline-title">From video to the G1</h2>
       <ol class="sequence" aria-label="Motion imitation on the G1">
@@ -32,9 +33,10 @@
         <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M52 6H68V17H52ZM46 22H74L69 40H51ZM55 40L47 55M65 40L74 54M46 24L35 17L29 9M74 24L86 29L95 18"/><path class="signal" d="M33 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M84 29a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg><span><b>Fit the G1</b>GMR solves for 29 joint angles</span></li>
         <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M20 7V52H102M24 41Q39 4 55 30T96 19"/><path class="signal" d="M25 44Q42 10 55 33T96 23"/></svg><span><b>Train the policy</b>PPO in 4,096 parallel simulations</span></li>
       </ol>
-      <details class="study"><summary>Training data and simulator setup</summary>
+      <section>
+        <h3>Training data and simulator setup</h3>
         <figure class="project-wide-figure"><a href="../assets/g1-pipeline.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/g1-pipeline.webp" width="1400" height="265" loading="lazy" alt="Pipeline from RGB video through SMPL motion reconstruction, G1 retargeting, and imitation policy training"></a><figcaption>Video reconstruction → motion retargeting → imitation policy.</figcaption></figure>
-      </details>
+      </section>
     </section>
     <section aria-labelledby="g1-demo-title" id="simulation-demos">
       <h2 id="g1-demo-title">G1 policies in simulation</h2>
@@ -63,12 +65,13 @@
       </div>
     </section>
 
-    <details class="study"><summary>Motion reconstruction and early policy videos</summary>
+    <section>
+        <h2>Motion reconstruction and early policy videos</h2>
       <div class="project-gallery project-gallery--video">
         <figure><video controls playsinline preload="none" poster="../assets/g1-reconstruction.webp" aria-label="Monocular human motion reconstruction demonstration"><source src="../assets/g1-reconstruction.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption><span class="media-label">Reconstruction</span>Monocular motion reconstruction.</figcaption></figure>
         <figure><video controls playsinline preload="none" poster="../assets/g1-simulation.webp" aria-label="Earlier G1 motion imitation policy in simulation"><source src="../assets/g1-simulation.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption><span class="media-label">Simulation</span>An earlier G1 policy.</figcaption></figure>
       </div>
-    </details>
+    </section>
 
     <section class="humanoid-section" id="balance" aria-labelledby="balance-title">
       <h2 id="balance-title">Keeping balance during weight shifts</h2>

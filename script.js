@@ -107,15 +107,3 @@ document.addEventListener("keydown", (event) => {
   }
 });
 dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
-
-// Preserve direct links to experiments inside collapsed sections.
-function revealStudy() {
-  const target = document.getElementById(location.hash.slice(1));
-  const study = target?.closest("details.study");
-  if (study && !study.open) {
-    study.open = true;
-    target.scrollIntoView();
-  }
-}
-window.addEventListener("hashchange", revealStudy);
-revealStudy();

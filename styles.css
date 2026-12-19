@@ -71,9 +71,6 @@ img.selected-thumb { display: block; object-fit: cover; }
 #leadership { scroll-margin-top: 74px; }
 .project-role { color: var(--muted); font-size: 14px; margin: 0 0 7px; }
 .project-page > h1 { text-wrap: balance; }
-.project-page details { margin: 20px 0; border-block: 1px solid var(--line); }
-.project-page summary { padding: 13px 0; cursor: pointer; color: var(--accent); font-weight: 500; }
-.project-page summary:focus-visible { outline: 2px solid var(--accent); }
 .subpage { padding-top: 44px; padding-bottom: 85px; min-height: calc(100vh - 92px); }
 .subpage > h1 { margin: 0 0 4px; font-size: 40px; line-height: 1.25; font-weight: 300; }
 .page-subtitle { margin: 0 0 35px; }
@@ -339,9 +336,6 @@ img.selected-thumb { display: block; object-fit: cover; }
   .cog-results div { grid-template-columns:1fr; gap:5px; }
 }
 
-.study { margin: 24px 0; border-block: 1px solid var(--line); }
-.study > summary { font-size: 17px; }
-.study-note { color: var(--muted); font-size: 14px; }
 @media(min-width: 760px) {
   .g1-clips { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
   .g1-clips .project-gallery-wide { grid-column: auto; }
@@ -389,3 +383,7 @@ img.selected-thumb { display: block; object-fit: cover; }
   .sequence b { margin-top: 0; }
   .sequence li + li::before { left: 44px; top: -12px; content: "↓"; font-size: 18px; }
 }
+.study-links { margin: 14px 0 22px; font-size: 15px; line-height: 1.8; }
+.study-links a { display: inline-block; }
+#panda-study { margin-top: 40px; border-top: 1px solid var(--line); }
+#panda-study h4 { margin: 20px 0 8px; font-size: 16px; }

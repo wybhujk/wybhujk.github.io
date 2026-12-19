@@ -45,10 +45,11 @@
         <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M42 32a18 18 0 1 0 36 0a18 18 0 1 0-36 0M52 32a8 8 0 1 0 16 0a8 8 0 1 0-16 0M42 30L57 34L60 50L63 34L78 30"/><path class="signal" d="M84 17H98M91 10L98 17L91 24"/></svg><span><b>Check driver inputs</b>Correct only unsafe commands</span></li>
       </ol>
       <p>The physical filter checks every command, even when the copilot stays silent. We rated a cue more highly when the driver needed less correction afterward.</p>
-      <details class="study"><summary>How we scored the cues</summary>
+      <section>
+        <h3>How we scored the cues</h3>
         <p>We simulated ten runs per scene and cue, recording the largest correction in each run. A safety model predicted the score. When two cues scored equally well, predicted progress along the track broke the tie.</p>
         <a href="https://alliance-ai.cs.jhu.edu/cog-sf/#method">Lab diagram and reachability method ↗</a>
-      </details>
+      </section>
     </section>
     <section aria-labelledby="contribution-title">
       <h2 id="contribution-title">From MuJoCo Warp to Assetto Corsa</h2>
@@ -65,9 +66,10 @@
       <p>Neither cue system showed a statistically significant change in physical interventions or vehicle contacts compared with the physical filter alone.</p>
       <a href="https://alliance-ai.cs.jhu.edu/cog-sf/#results">Study design and full results ↗</a>
     </section>
-    <details class="study"><summary>Manuscript and authors</summary>
+    <section>
+        <h2>Manuscript and authors</h2>
       <p class="paper-cite">Honghao Zhao, Siwen Hu, Botong Qu, <strong>Yanbin Wang</strong>, Donggeon David Oh, and Haimin Hu. <em>Cognitive Safety Filter: A Multimodal Copilot for Trustworthy Human–Robot Teaming at the Limit.</em> Submitted to Robotics: Science and Systems (RSS 2027).</p>
-    </details>
+    </section>
 
     <section aria-labelledby="next-title">
       <h2 id="next-title">Related project</h2>
