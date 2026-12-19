@@ -24,10 +24,15 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Independent project · Nov 2026 – present</p>
     <h1>SafePi: Runtime Safety Filtering for Vision-Language-Action Policies</h1>
-    <p id="so101-follow-up">I built SafePi to check the actions proposed by a vision-language-action (VLA) policy. It uses RGB-D images and joint feedback to detect when the arm or an object it carries might hit an obstacle. If it detects a risk, it pauses the arm and triggers replanning.</p>
+    <p id="so101-follow-up">I built SafePi to check whether the arm or the object it carries could hit an obstacle during the next move.</p>
+    <ol class="sequence" aria-label="How SafePi checks an action">
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M18 54H55L52 47H21ZM30 47L21 20Q20 13 28 13L72 20L70 28L31 22L39 47ZM68 28V36L61 40V48M73 29V36L80 40V48M24 18h2"/><path class="signal" d="M64 54V43H76V54ZM84 31Q102 30 106 10M98 15L106 10L109 19"/></svg><span><b>Propose a move</b>Frozen π0.5 policy</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M19 49H99M30 43V19H41V43M75 43V27H93V43"/><path class="signal" d="M46 30H70M52 24L46 30L52 36M64 24L70 30L64 36"/></svg><span><b>Check clearance</b>RGB-D and joint feedback</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M19 30H47L63 15H100M47 30L63 46H77M95 10L100 15L95 20"/><path class="signal" d="M82 39V53M89 39V53M75 51Q60 60 45 44M45 51V44H52"/></svg><span><b>Execute or pause</b>Replan if a collision is likely</span></li>
+      </ol>
     <section aria-labelledby="so101-results">
       <h2 id="so101-results">SO-101 trials in MuJoCo</h2>
-      <p>I compared pick-and-place success rates with static and moving obstacles. I used the <a href="https://huggingface.co/ViVi-AI/pi05_so101_pick_place" target="_blank" rel="noopener noreferrer">ViVi-AI π0.5 checkpoint</a> and kept the policy backbone frozen.</p>
+      <p>I tested the <a href="https://huggingface.co/ViVi-AI/pi05_so101_pick_place" target="_blank" rel="noopener noreferrer">ViVi-AI pick-and-place policy</a> in simulation.</p>
       <table class="safepi-results so101-table" aria-label="SO-101 simulation results by test condition">
         <thead><tr><th scope="col">Test condition</th><th scope="col">Tasks completed</th></tr></thead>
         <tbody>
@@ -35,13 +40,13 @@
           <tr><th scope="row">A moving obstacle entered the arm’s path</th><td>7/20</td></tr>
         </tbody>
       </table>
-      <p>The arm avoided collisions in all 20 trials with a moving obstacle. As the obstacle moved, the filter repeatedly rejected new plans, so the arm often stopped before it could finish the task.</p>
-      <p id="next-question">I want to test whether predicting the obstacle’s motion can help the arm decide when to pause and when it can safely resume.</p>
+      <p>The arm avoided collisions in all 20 moving-obstacle trials. As the obstacle moved, the filter kept rejecting new plans.</p>
+      <p id="next-question">Could predicting where the obstacle will go help the arm resume sooner?</p>
     </section>
 
     <section aria-labelledby="gripper-test">
-      <h2 id="gripper-test">Can the gripper hold the cube through a pause?</h2>
-      <p>These two simulations used the same initial seed and static obstacles. I compared the standard gripper with one fitted with extended fingertip pads.</p>
+      <h2 id="gripper-test">What happens to the cube during a pause?</h2>
+      <p>Same seed and static obstacles, different fingertip pads.</p>
       <div class="project-gallery project-gallery--video safepi-so101">
         <figure>
           <video controls playsinline preload="none" width="640" height="540" poster="../assets/safepi/so101-recovery.webp" aria-label="Simulated SO-101 stops, recovers, and places the cube with extended fingertip pads">

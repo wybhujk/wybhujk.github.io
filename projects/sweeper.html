@@ -23,10 +23,12 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Team lead · Circuit Design and Application · Sep 2025 – Dec 2025</p>
     <h1>Vision-Guided Sweeping Robot</h1>
-    <p class="page-subtitle project-summary">A Raspberry Pi 5 plans the route while an STM32F407 controls the wheels.</p>
-    <p>I led the team from PCB design through assembly and floor testing. I separated camera and LiDAR processing from motor control so that the feedback loop could run independently of the time needed to process each frame.</p>
-
-    <h2>Indoor floor test</h2>
+    <p>I led the build from PCB design to floor testing. We put navigation and motor control on separate boards so a slow camera frame wouldn’t delay a wheel adjustment.</p>
+    <ol class="sequence" aria-label="Navigation and drive control">
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M20 8H100V54H20ZM27 15H93V47H27Z"/><path class="signal" d="M35 41L54 21M85 41L66 21M60 42V34M60 29V25"/></svg><span><b>Sense the room</b>Camera and LiDAR</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M22 9H98V53H22ZM38 9V27H54M80 53V35H68"/><path class="signal" d="M32 43H60V22H88M82 16L88 22L82 28"/></svg><span><b>Plan a route</b>Raspberry Pi 5</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M42 14H78V50H42ZM48 20H72V44H48ZM50 8V14M60 8V14M70 8V14M50 50V56M60 50V56M70 50V56M35 22H42M35 32H42M35 42H42M78 22H85M78 32H85M78 42H85"/><path class="signal" d="M12 25H25V40H12ZM95 25H108V40H95ZM51 32H55V25H61V38H68"/></svg><span><b>Drive the wheels</b>STM32F407</span></li>
+      </ol>
     <div class="project-gallery project-gallery--video">
       <figure class="project-gallery-wide">
         <video controls playsinline preload="none" poster="../assets/demos/sweeper-demo.webp" aria-label="Autonomous sweeping robot floor test">

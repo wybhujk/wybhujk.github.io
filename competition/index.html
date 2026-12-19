@@ -61,12 +61,17 @@
     </section>
 
     <section class="competition-section" aria-labelledby="problem-title">
-      <h2 id="problem-title">Wheel slip at the 2025 championship</h2>
+      <h2 id="problem-title">Timing a pickup at speed</h2>
+      <p>At Worlds in 2025, wheel slip fooled our motor encoders. The intake could start while the robot was still short of the game piece.</p>
+      <ol class="sequence" aria-label="Field-relative localization">
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M33 9H87V53H33ZM40 24L52 12L57 17L45 29ZM63 17L68 12L80 24L75 29Z"/><path class="signal" d="M53 41A8 8 0 1 1 67 41M60 38L66 30"/></svg><span><b>Measure motion</b>Two tracking wheels at ±45° and an IMU</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M26 9V53H96M43 9V53M60 9V53M77 9V53M26 25H96M26 39H96"/><path class="signal" d="M36 47L55 34L74 29L88 13M78 14L88 13L89 23"/></svg><span><b>Estimate pose</b>Extended Kalman filter</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M21 19H59V49H21ZM29 24H49V44H29ZM59 25L73 19M59 43L73 49"/><path class="signal" d="M78 34a8 8 0 1 0 16 0a8 8 0 1 0-16 0M63 34H74M70 30L74 34L70 38"/></svg><span><b>Time the pickup</b>Trigger by position and heading</span></li>
+      </ol>
       <div class="racing-opening">
-        <div>
-          <p>At the 2025 World Championship, our robot had to reach game pieces ahead of other teams. At higher speeds, wheel slip made pickups less reliable.</p>
-          <p>The controller used motor encoders to estimate distance. When the wheels slipped, the robot could start a pickup before reaching the game piece.</p>
-          <p>After the championship, I proposed combining tracking-wheel odometry and inertial measurements in an extended Kalman filter. I rewrote the controller so that the robot started each action when it reached the right position and heading.</p>
+        <div id="software-title">
+          <p>I rewrote the controller so we could collect game pieces on the move. The same routine took <strong>60% less time</strong>.</p>
+          <p>After a 60-second autonomous run, the robot finished <strong>within 10 cm</strong> of its target.</p>
         </div>
         <figure class="racing-photo">
           <img src="../assets/vex-field-2026.webp" width="960" height="540" alt="The VEX U competition field with the CQU robot near a scoring goal">
@@ -75,16 +80,9 @@
       </div>
     </section>
 
-    <section class="competition-section" aria-labelledby="software-title">
-      <h2 id="software-title">On the field</h2>
-      <p>Our two tracking wheels sit at ±45°. To estimate how far the robot traveled, I subtracted the wheel motion caused by turns and calibrated each translation axis separately. The same code ran on both alliances’ routes and in Robot Skills.</p>
-      <p>Using position and heading to trigger actions let the robot collect game pieces while moving. This reduced the duration of the same routine by 60%.</p>
-      <p>The intake uses six color readings to identify and eject opposing game pieces. I added torque-based jam detection and automatic recovery, reducing interruptions from nine to two across 30 trials per configuration.</p>
-    </section>
-
     <section class="competition-section" aria-labelledby="localization-videos-title">
       <h2 id="localization-videos-title">Localization on the field</h2>
-      <p>In a 60-second autonomous run on a 3.66 m square field, the robot finished within 10 cm of its target. The two videos show different competition seasons under different field conditions.</p>
+      <p>These runs show different seasons and field layouts.</p>
       <div class="project-gallery project-gallery--video">
         <figure>
           <video controls playsinline preload="none" poster="../assets/demos/vex-localization-2024.webp" aria-label="December 2024 VEX demo before field-relative localization">

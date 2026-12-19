@@ -23,13 +23,11 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Johns Hopkins University · <a href="https://alliance-ai.cs.jhu.edu/" target="_blank" rel="noopener noreferrer">Alliance AI Lab</a> · <a href="https://lcsr.jhu.edu/" target="_blank" rel="noopener noreferrer">Laboratory for Computational Sensing and Robotics (LCSR)</a><br>Visiting Research Intern (onsite and remote) · Jul 2026 – present · Advisor: Prof. <a href="https://haiminhu.org/" target="_blank" rel="noopener noreferrer">Haimin Hu</a></p>
     <h1>Cog-SF: Cognitive Safety Filter</h1>
-    <p class="page-subtitle">A Multimodal Copilot for Trustworthy Human–Robot Teaming at the Limit</p>
-    <p class="cog-links"><a href="https://alliance-ai.cs.jhu.edu/cog-sf/">Alliance AI Lab project page ↗</a></p>
     <div class="racing-opening">
       <div>
-        <p>In two simulator runs, the same driver approached another car at about 230 km/h. With the physical safety filter alone, the driver kept accelerating until the filter applied the brakes.</p>
-        <p>With Cog-SF, the driver braked 0.7 seconds after hearing “Brake now.” The physical filter made no correction.</p>
-        <p>Cog-SF uses the driving scene and the driver’s actions to decide whether to give a spoken cue and which cue to use.</p>
+        <p>In one simulator run, a driver approaching another car at 230 km/h kept accelerating until the safety filter braked.</p>
+        <p>In a second run, the same driver braked <strong>0.7 seconds</strong> after hearing “Brake now.” This time the filter never intervened.</p>
+        <a href="https://alliance-ai.cs.jhu.edu/cog-sf/">Alliance AI Lab project page ↗</a>
       </div>
       <figure class="racing-photo">
         <a class="cog-demo" href="https://alliance-ai.cs.jhu.edu/cog-sf/static/videos/cog-sf-demo.mp4">
@@ -39,40 +37,41 @@
         <figcaption>Simulator at the Alliance AI Lab. <a href="https://alliance-ai.cs.jhu.edu/cog-sf/static/images/hero-storyboard.png">Compare the two braking traces</a>.</figcaption>
       </figure>
     </div>
-    <section aria-labelledby="contribution-title">
-      <h2 id="contribution-title">Training in one simulator, driving in another</h2>
-      <p>Training a safety policy in Assetto Corsa took about three weeks because the simulator runs in real time. I built a parallel training pipeline in MuJoCo Warp that reduced training time to six hours.</p>
-      <p>To use the models in Assetto Corsa, I wrote an adapter that maps its observations to the inputs our policies and critics saw during training. We could then run them without retraining.</p>
-      <p>I also worked with the team on the physical safety filter and helped train the safety value networks, fallback policies and multimodal safety critic.</p>
-    </section>
     <section aria-labelledby="layers-title">
-      <h2 id="layers-title">Choosing a cue</h2>
-      <p>We used Hamilton–Jacobi reachability to train a model that estimates whether the car can still avoid a collision after a given command. The physical filter uses that estimate to change the driver’s input as little as safety allows.</p>
-      <p>We also used the filter to judge how much help a driver still needed after hearing a cue. For each scene and cue, we simulated ten runs and measured the largest correction the filter made in each run.</p>
-      <p>From the windshield image, vehicle state and proposed cue, one model predicts a safety score. A second predicts progress along the track, helping us choose between equally safe options.</p>
-      <p>Every 0.2 seconds the copilot decides whether to speak. The physical filter checks the driver’s commands even when the copilot stays silent.</p>
-      <a href="https://alliance-ai.cs.jhu.edu/cog-sf/#method">System diagram and cognitive reachability method ↗</a>
+      <h2 id="layers-title">When should the copilot speak?</h2>
+      <ol class="sequence" aria-label="Driving with Cog-SF">
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M22 53L49 8M98 53L71 8M44 39L48 26H72L76 39V47H44ZM48 39H72M49 43H52M68 43H71"/><path class="signal" d="M60 8V14M60 18V22M60 53V59"/></svg><span><b>Track the scene</b>Camera view and vehicle state</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M19 9H101V44H60L45 55V44H19Z"/><path class="signal" d="M32 27H38L42 19L48 36L54 14L60 39L66 19L71 32L77 25H88"/></svg><span><b>Choose a cue</b>Decide every 0.2 s whether to speak</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M42 32a18 18 0 1 0 36 0a18 18 0 1 0-36 0M52 32a8 8 0 1 0 16 0a8 8 0 1 0-16 0M42 30L57 34L60 50L63 34L78 30"/><path class="signal" d="M84 17H98M91 10L98 17L91 24"/></svg><span><b>Check driver inputs</b>Correct only unsafe commands</span></li>
+      </ol>
+      <p>The physical filter checks every command, even when the copilot stays silent. We rated a cue more highly when the driver needed less correction afterward.</p>
+      <details class="study"><summary>How we scored the cues</summary>
+        <p>We simulated ten runs per scene and cue, recording the largest correction in each run. A safety model predicted the score. When two cues scored equally well, predicted progress along the track broke the tie.</p>
+        <a href="https://alliance-ai.cs.jhu.edu/cog-sf/#method">Lab diagram and reachability method ↗</a>
+      </details>
+    </section>
+    <section aria-labelledby="contribution-title">
+      <h2 id="contribution-title">From MuJoCo Warp to Assetto Corsa</h2>
+      <p>I cut training time from <strong>three weeks to six hours</strong> by running simulations in parallel on the GPU. I also wrote the adapter that let us use the trained models in Assetto Corsa without retraining.</p>
     </section>
     <section aria-labelledby="results-title">
       <h2 id="results-title">Pilot study with 18 drivers</h2>
-      <p>Each participant drove in Assetto Corsa under three conditions. All three used the physical filter. Drivers received either no cues, cues selected by Cog-SF, or cues chosen directly by a vision-language model from the same list.</p>
+      <p>All drivers used the physical filter. We compared laps with no cues, Cog-SF cues and cues chosen by a vision-language model.</p>
       <dl class="cog-results">
-        <div><dt>Completion time</dt><dd><strong>14 of 18</strong> drivers completed matched laps faster with Cog-SF than with the physical filter alone. The median time saved was <strong>20.4 seconds</strong>.</dd></div>
-        <div><dt>Driving speed</dt><dd>Compared with the filter alone, the median increase in drivers’ mean speed was <strong>8.4 km/h</strong>.</dd></div>
-        <div><dt>Driver feedback</dt><dd><strong>13 of 18</strong> participants chose Cog-SF when asked which system helped them drive most safely.</dd></div>
+        <div><dt>Lap time</dt><dd><strong>14 of 18</strong> drove faster with Cog-SF than with the filter alone. Median time saved: 20.4 seconds.</dd></div>
+        <div><dt>Mean speed</dt><dd>Median gain of <strong>8.4 km/h</strong> over the filter alone.</dd></div>
+        <div><dt>Driver feedback</dt><dd><strong>13 of 18</strong> chose Cog-SF as the most helpful for safe driving.</dd></div>
       </dl>
       <p>Neither cue system showed a statistically significant change in physical interventions or vehicle contacts compared with the physical filter alone.</p>
       <a href="https://alliance-ai.cs.jhu.edu/cog-sf/#results">Study design and full results ↗</a>
     </section>
-      </section>
-    <section>
-      <h2>Manuscript</h2>
+    <details class="study"><summary>Manuscript and authors</summary>
       <p class="paper-cite">Honghao Zhao, Siwen Hu, Botong Qu, <strong>Yanbin Wang</strong>, Donggeon David Oh, and Haimin Hu. <em>Cognitive Safety Filter: A Multimodal Copilot for Trustworthy Human–Robot Teaming at the Limit.</em> Submitted to Robotics: Science and Systems (RSS 2027).</p>
-    </section>
+    </details>
 
     <section aria-labelledby="next-title">
       <h2 id="next-title">Related project</h2>
-      <p><a href="safepi.html">SafePi — Runtime Safety Filtering for VLA Policies</a></p>
+      <p><a href="safepi.html">SafePi: Runtime Safety Filtering for VLA Policies</a></p>
     </section>
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>

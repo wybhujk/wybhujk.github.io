@@ -23,12 +23,12 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Independent engineering project · Feb 2025 – Jun 2025</p>
     <h1>Self-Balancing Wheel-Legged Robot</h1>
-    <p class="page-subtitle project-summary">The robot uses wheel motion to correct pitch and adjusts leg height to correct roll.</p>
-    <p>I developed a dual-STM32 control architecture that separates balance and leg control from the motor drive. The main board uses IMU pitch for balance and roll for leg leveling. Inverse kinematics converts the requested leg positions to servo angles. The driver board runs field-oriented control (FOC) with position, velocity and current loops. Under disturbances, pitch stayed within <strong>1°</strong>.</p>
-
-    <h2>Testing sensor and radio faults</h2>
-    <p>When feedback is invalid, the controller clears the wheel targets and resets the speed loop. I tested this behavior on a computer with simulated sensor and receiver inputs. The checks cover truncated IMU reads, lost radio frames and rearming after a fault. These tests measure the software response only. Stopping time on hardware remains unmeasured.</p>
-    <h2>Wheel-leg prototype demo</h2>
+    <p>I split balance and motor control between two STM32 boards. During disturbance tests, the robot kept its pitch within <strong>1°</strong>.</p>
+    <ol class="sequence" aria-label="Balance feedback">
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M25 44H95M28 35L85 12L89 21L32 44Z"/><path class="signal" d="M69 44Q69 35 65 31M75 34L65 31L63 40"/></svg><span><b>Measure tilt</b>IMU pitch and roll</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M42 14H78V50H42ZM48 20H72V44H48ZM50 8V14M60 8V14M70 8V14M50 50V56M60 50V56M70 50V56M35 22H42M35 32H42M35 42H42M78 22H85M78 32H85M78 42H85"/><path class="signal" d="M48 33H53L56 25L61 40L65 30L71 30"/></svg><span><b>Compute corrections</b>Main STM32</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M40 8H80V19H40ZM45 19L37 32L48 44M75 19L83 32L72 44M38 46a9 9 0 1 0 18 0a9 9 0 1 0-18 0M63 46a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path class="signal" d="M22 33V53M17 38L22 33L27 38M91 46H108M103 41L108 46L103 51"/></svg><span><b>Restore balance</b>Wheels for pitch, leg height for roll</span></li>
+      </ol>
     <div class="project-gallery project-gallery--video">
       <figure class="project-gallery-wide">
         <video controls playsinline preload="none" poster="../assets/demos/foc-wheel-leg.webp" aria-label="Self-balancing wheel-leg robot bench demo">
@@ -38,7 +38,10 @@
         <figcaption>Wheel-leg robot bench demo · June 2025</figcaption>
       </figure>
     </div>
-    <figure class="project-wide-figure project-lead-photo"><img src="../assets/self-balancing.webp" width="1050" height="1400" alt="Two-wheeled self-balancing robot prototype"></figure>
+    <details class="study"><summary>Sensor and radio fault tests</summary>
+      <p>The motor board runs field-oriented control. I simulated incomplete IMU readings and dropped radio frames. The controller cleared the wheel targets and reset the speed loop. I haven’t measured stopping time on hardware.</p>
+    </details>
+    <figure class="project-wide-figure project-lead-photo"><img src="../assets/self-balancing.webp" loading="lazy" alt="Wheel-legged prototype with both drive wheels and leg linkages"></figure>
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>
 </body>

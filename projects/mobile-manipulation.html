@@ -23,10 +23,14 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Foundations of Robotics · Chongqing University · Sep 2024 – Jan 2025</p>
     <h1>Mobile Manipulation</h1>
+    <ol class="sequence" aria-label="Camera-guided grasping">
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M20 8H100V54H20ZM27 15H93V47H27Z"/><path class="signal" d="M60 18V44M41 31H79M51 22H69V40H51Z"/></svg><span><b>Locate the block</b>Camera coordinates</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M22 53H99M28 53L48 12L93 32M43 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0"/><path class="signal" d="M50 53Q50 40 37 34M43 37L37 34L37 41M63 19Q60 32 42 31"/></svg><span><b>Solve joint angles</b>Inverse kinematics</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M18 54H55L52 47H21ZM30 47L21 20Q20 13 28 13L72 20L70 28L31 22L39 47ZM68 28V36L61 40V48M73 29V36L80 40V48M24 18h2"/><path class="signal" d="M63 56V43H77V56ZM93 47V27M87 33L93 27L99 33"/></svg><span><b>Pick up the block</b>Arm and gripper</span></li>
+      </ol>
     <div class="manipulation-demo">
       <div>
-        <p>Our robot followed a black line around a course and used a camera to locate objects for pickup.</p>
-        <p>I developed the grasping system, using the target’s position in the camera image and closed-form inverse kinematics to calculate the arm’s joint angles. My teammates worked on line following and obstacle response.</p>
+        <p>I programmed the arm to pick up blocks along the route. My teammates handled line following and obstacle response.</p>
       </div>
       <figure class="project-wide-figure">
         <video controls playsinline preload="none" width="540" height="720" poster="../assets/demos/mobile-manipulation.webp" aria-label="Mobile robot following a line and picking up objects, shown at ten times normal speed">
