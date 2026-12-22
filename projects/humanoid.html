@@ -23,9 +23,22 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Embodied Intelligence Laboratory, Chongqing University · Sep 2025 – Jun 2026 · Advisors: Prof. Can Pu and Prof. Chuanyu Yang</p>
     <h1>Motion Imitation on the Unitree G1</h1>
-    <p>I trained the G1 to imitate motion from a single video. On hardware, it performed Tai Chi and the Charleston for over 30 seconds each without falling.</p>
+    <section class="hardware-demo" id="hardware" aria-labelledby="hardware-title">
+      <figure>
+        <video controls muted playsinline preload="metadata" width="1276" height="1440" poster="../assets/demos/g1-hardware.webp" aria-label="Unitree G1 motion tracking on physical hardware">
+          <source src="../assets/demos/g1-hardware.mp4" type="video/mp4">
+          <a href="../assets/demos/g1-hardware.mp4">Open hardware demo</a>
+        </video>
+        <figcaption>Unitree G1 · Hardware demo · 28.7 s</figcaption>
+      </figure>
+      <div>
+        <h2 id="hardware-title">On the physical G1</h2>
+        <p>I trained the G1 to imitate human motion from a single video. To run the policy on the robot, I used Unitree SDK2 to match the inputs and control timing in MuJoCo.</p>
+        <p>In hardware tests, the G1 performed Tai Chi and the Charleston for over 30 seconds each without falling.</p>
+        <nav class="study-links" aria-label="G1 project sections"><a href="#original-pipeline">Training</a> · <a href="#simulation-demos">Simulation videos</a> · <a href="#balance">Balance control</a></nav>
+      </div>
+    </section>
 
-    <nav class="study-links" aria-label="G1 project sections"><a href="#simulation-demos">Simulation videos</a> · <a href="#balance">Balance control</a> · <a href="#hardware">Hardware transfer</a></nav>
     <section class="humanoid-section" id="original-pipeline" aria-labelledby="original-pipeline-title">
       <h2 id="original-pipeline-title">From video to the G1</h2>
       <ol class="sequence" aria-label="Motion imitation on the G1">
@@ -80,10 +93,6 @@
       <p>The tracking policy builds on <a href="https://github.com/HybridRobotics/whole_body_tracking" target="_blank" rel="noopener noreferrer">BeyondMimic</a>.</p>
     </section>
 
-    <section class="humanoid-section" id="hardware" aria-labelledby="hardware-title">
-      <h2 id="hardware-title">Hardware transfer</h2>
-      <p>I matched the MuJoCo controller’s inputs and timing on the physical G1 using Unitree SDK2.</p>
-    </section>
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>
 </body>
