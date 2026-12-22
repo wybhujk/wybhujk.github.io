@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#ffffff">
   <title>Motion Imitation on the Unitree G1 | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../styles.css?v=g1-layout">
+  <link rel="stylesheet" href="../styles.css?v=g1-comparison">
   <script defer src="../script.js"></script>
 </head>
 <body data-root="..">
@@ -23,20 +23,35 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Embodied Intelligence Laboratory, Chongqing University<span class="meta-sep"> · </span><span class="project-period">Sep 2025 – Jun 2026</span><span class="meta-sep"> · </span><span class="advisors">Advisors: Prof.&nbsp;Can&nbsp;Pu and Prof.&nbsp;Chuanyu&nbsp;Yang</span></p>
     <h1>Motion Imitation on the Unitree&nbsp;G1</h1>
-    <section class="hardware-demo" id="hardware" aria-labelledby="hardware-title">
-      <figure>
-        <video controls muted playsinline preload="metadata" width="1276" height="1440" poster="../assets/demos/g1-hardware.webp" aria-label="Unitree G1 motion tracking on physical hardware">
-          <source src="../assets/demos/g1-hardware.mp4" type="video/mp4">
-          <a href="../assets/demos/g1-hardware.mp4">Open hardware demo</a>
-        </video>
-        <figcaption>Unitree G1 · Hardware test excerpt</figcaption>
-      </figure>
-      <div>
-        <h2 id="hardware-title">On the physical G1</h2>
-        <p>I trained the G1 to imitate human motion from a single video. To run the policy on the robot, I used Unitree SDK2 to match the inputs and control timing in MuJoCo.</p>
-        <p>In hardware tests, the G1 performed Tai Chi and the Charleston for over 30 seconds each without falling.</p>
-        <nav class="study-links" aria-label="G1 project sections"><a href="#original-pipeline">Training</a> · <a href="#balance">Balance control</a> · <a href="#simulation-demos">Simulation videos</a></nav>
+    <section id="hardware" aria-label="G1 hardware test, motion reconstruction and simulation">
+      <div class="hardware-demo">
+        <figure>
+          <video controls muted playsinline preload="metadata" width="1276" height="1440" poster="../assets/demos/g1-hardware.webp" aria-label="Unitree G1 motion tracking on physical hardware">
+            <source src="../assets/demos/g1-hardware.mp4" type="video/mp4">
+            <a href="../assets/demos/g1-hardware.mp4">Open hardware demo</a>
+          </video>
+          <figcaption>Unitree G1 · Hardware test excerpt</figcaption>
+        </figure>
+        <div class="g1-reference-clips">
+          <figure>
+            <video controls playsinline preload="none" width="1920" height="540" poster="../assets/g1-reconstruction.webp" aria-label="Monocular human motion reconstruction">
+              <source src="../assets/g1-reconstruction.mp4" type="video/mp4">
+              <a href="../assets/g1-reconstruction.mp4">Open motion reconstruction video</a>
+            </video>
+            <figcaption>3D motion reconstructed from a single video</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" width="976" height="720" poster="../assets/g1-simulation.webp" aria-label="Early G1 motion imitation policy in simulation">
+              <source src="../assets/g1-simulation.mp4" type="video/mp4">
+              <a href="../assets/g1-simulation.mp4">Open simulation video</a>
+            </video>
+            <figcaption>Early G1 tracking policy in simulation</figcaption>
+          </figure>
+        </div>
       </div>
+      <p>I trained the G1 to imitate human motion from a single video. To run the policy on the robot, I used Unitree SDK2 to match the inputs and control timing in MuJoCo.</p>
+      <p>In hardware tests, the G1 performed Tai Chi and the Charleston for over 30 seconds each without falling.</p>
+      <nav class="study-links" aria-label="G1 project sections"><a href="#original-pipeline">Training</a> · <a href="#balance">Balance control</a> · <a href="#simulation-demos">Simulation videos</a></nav>
     </section>
 
     <section class="humanoid-section" id="original-pipeline" aria-labelledby="original-pipeline-title">
@@ -79,14 +94,6 @@
           </video>
           <figcaption><span class="media-label">Simulation</span>Tennis swing in MuJoCo.</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section>
-      <h2>Motion reconstruction and early policy videos</h2>
-      <div class="project-gallery project-gallery--video">
-        <figure><video controls playsinline preload="none" poster="../assets/g1-reconstruction.webp" aria-label="Monocular human motion reconstruction demonstration"><source src="../assets/g1-reconstruction.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption><span class="media-label">Reconstruction</span>Monocular motion reconstruction.</figcaption></figure>
-        <figure><video controls playsinline preload="none" poster="../assets/g1-simulation.webp" aria-label="Earlier G1 motion imitation policy in simulation"><source src="../assets/g1-simulation.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption><span class="media-label">Simulation</span>An earlier G1 policy.</figcaption></figure>
       </div>
     </section>
 

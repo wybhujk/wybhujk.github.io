@@ -391,16 +391,23 @@ img.selected-thumb { display: block; object-fit: cover; }
 .study-links a { display: inline-block; }
 #panda-study { margin-top: 40px; border-top: 1px solid var(--line); }
 #panda-study h4 { margin: 20px 0 8px; font-size: 16px; }
-.hardware-demo { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); align-items: center; gap: 32px; margin: 22px 0 32px; }
+/* The portrait hardware clip and two wide reference clips retain their native ratios. */
+.hardware-demo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 22px 0;
+}
+.g1-reference-clips { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; }
 .hardware-demo figure { margin: 0; }
 .hardware-demo video { display: block; width: 100%; height: auto; background: #111; }
 .hardware-demo figcaption { margin-top: 6px; color: var(--muted); font-size: 13px; }
-.hardware-demo h2 { margin-top: 0; }
 .hardware-cover { object-position: 50% 34%; }
 .hardware-link img { object-position: 50% 36%; }
 .hardware-link { align-self: start; }
 .demo-link { font-size: 14px; }
 @media (max-width: 680px) {
   .hardware-demo { grid-template-columns: 1fr; gap: 18px; }
-  .hardware-demo figure { width: min(100%, 365px); justify-self: center; }
+  .hardware-demo > figure { width: min(100%, 365px); justify-self: center; }
+  .g1-reference-clips { gap: 18px; }
 }
