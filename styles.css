@@ -485,8 +485,6 @@ img.selected-thumb { display: block; object-fit: cover; }
   .vex-feedback span::before { content: "↺ "; }
   .vex-feedback { text-wrap: balance; }
 }
-.study-links { margin: 14px 0 22px; font-size: 15px; line-height: 1.8; }
-.study-links a { display: inline-block; }
 /* The portrait hardware clip and two wide reference clips retain their native ratios. */
 .hardware-demo {
   display: grid;
