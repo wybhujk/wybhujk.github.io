@@ -4,11 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Cog-SF: Cognitive Safety Filter · Racing copilot at Johns Hopkins: spoken cues for the driver and a physical safety filter that corrects driving commands only when needed.">
+  <link rel="canonical" href="https://wybhujk.github.io/projects/safe-rl.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yanbin Wang">
+  <meta property="og:url" content="https://wybhujk.github.io/projects/safe-rl.html">
+  <meta property="og:title" content="Cog-SF: Cognitive Safety Filter | Yanbin Wang">
+  <meta property="og:description" content="Cog-SF: Cognitive Safety Filter · Racing copilot at Johns Hopkins: spoken cues for the driver and a physical safety filter that corrects driving commands only when needed.">
+  <meta property="og:image" content="https://wybhujk.github.io/assets/racing-simulator.webp">
+  <meta property="og:image:width" content="555">
+  <meta property="og:image:height" content="481">
+  <meta property="og:image:alt" content="The racing simulator at the Alliance AI Lab">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#ffffff">
   <title>Cog-SF: Cognitive Safety Filter | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../styles.css?v=cog-transfer">
-  <script defer src="../script.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=portfolio-2">
+  <script defer src="../script.js?v=portfolio-2"></script>
 </head>
 <body data-root="..">
   <header class="site-header"><div class="nav-wrap">
@@ -21,22 +32,22 @@
   </div></header>
   <main class="container subpage project-page racing-page">
     <a class="project-back" href="index.html">← All projects</a>
-    <p class="project-role">Johns Hopkins University · <a href="https://alliance-ai.cs.jhu.edu/" target="_blank" rel="noopener noreferrer">Alliance AI Lab</a> · <a href="https://lcsr.jhu.edu/" target="_blank" rel="noopener noreferrer">LCSR</a><br>Visiting Research Intern (onsite and remote) · <span class="project-period">Jul 2026 – present</span> · <span class="project-period">Advisor: Prof. <a href="https://haiminhu.org/" target="_blank" rel="noopener noreferrer">Haimin Hu</a></span></p>
+    <p class="project-role">Johns Hopkins University · <a href="https://alliance-ai.cs.jhu.edu/" target="_blank" rel="noopener noreferrer">Alliance AI Lab</a> · <a href="https://lcsr.jhu.edu/" target="_blank" rel="noopener noreferrer">LCSR</a><br>Visiting Research Intern (onsite and remote)<span class="meta-sep"> · </span><span class="project-period">Jul 2026 – present</span><span class="meta-sep"> · </span><span class="advisors">Advisor: Prof.&nbsp;<a href="https://haiminhu.org/" target="_blank" rel="noopener noreferrer">Haimin&nbsp;Hu</a></span></p>
     <h1>Cog-SF: Cognitive Safety Filter</h1>
     <div class="racing-opening">
       <div>
         <p>Our racing copilot gives drivers spoken cues. A physical safety filter corrects unsafe steering or pedal inputs when necessary.</p>
         <h2 id="contribution-title">My contribution</h2>
-        <p>I built a GPU-parallel simulator in MuJoCo Warp and trained the safety policies in <strong>about six hours</strong>. The <a href="https://arxiv.org/pdf/2504.11717">original study</a> reported over three weeks.</p>
+        <p>I built a GPU-parallel simulator in MuJoCo Warp and trained the safety policies in <strong>about six hours</strong>. The <a href="https://arxiv.org/pdf/2504.11717" target="_blank" rel="noopener noreferrer">original study</a> reported over three weeks.</p>
         <p>I designed an observation adapter to run the filter in Assetto Corsa <strong>without retraining</strong>.</p>
-        <a href="https://alliance-ai.cs.jhu.edu/cog-sf/">Lab project page ↗</a>
+        <a href="https://alliance-ai.cs.jhu.edu/cog-sf/" target="_blank" rel="noopener noreferrer">Lab project page ↗</a>
       </div>
       <figure class="racing-photo">
-        <a class="cog-demo" href="https://alliance-ai.cs.jhu.edu/cog-sf/static/videos/cog-sf-demo.mp4">
+        <a class="cog-demo" href="https://alliance-ai.cs.jhu.edu/cog-sf/static/videos/cog-sf-demo.mp4" target="_blank" rel="noopener noreferrer">
           <img src="../assets/racing-simulator.webp" width="555" height="481" alt="The Alliance AI Lab racing simulator with an illustrative spoken cue.">
           <span>▶ Demo with sound ↗</span>
         </a>
-        <figcaption><a href="https://alliance-ai.cs.jhu.edu/cog-sf/static/images/hero-storyboard.png">Compare braking traces</a></figcaption>
+        <figcaption><a href="https://alliance-ai.cs.jhu.edu/cog-sf/static/images/hero-storyboard.png" target="_blank" rel="noopener noreferrer">Compare braking traces</a></figcaption>
       </figure>
     </div>
     <section aria-labelledby="layers-title">
@@ -47,7 +58,7 @@
         <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M19 9H101V44H60L45 55V44H19Z"/><path class="signal" d="M32 27H38L42 19L48 36L54 14L60 39L66 19L71 32L77 25H88"/></svg><span><b>Speak or stay silent</b>Every 0.2 seconds</span></li>
         <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M42 32a18 18 0 1 0 36 0a18 18 0 1 0-36 0M52 32a8 8 0 1 0 16 0a8 8 0 1 0-16 0M42 30L57 34L60 50L63 34L78 30"/><path class="signal" d="M84 17H98M91 10L98 17L91 24"/></svg><span><b>Check driver inputs</b>Every control step</span></li>
       </ol>
-      <p>We trained a critic on simulated driver responses. Smaller peak corrections by the filter earned higher cue scores. <a href="https://alliance-ai.cs.jhu.edu/cog-sf/#method">Method&nbsp;↗</a></p>
+      <p>We trained a critic on simulated driver responses. Smaller peak corrections by the filter earned higher cue scores. <a href="https://alliance-ai.cs.jhu.edu/cog-sf/#method" target="_blank" rel="noopener noreferrer">Method&nbsp;↗</a></p>
     </section>
     <section aria-labelledby="transfer-title">
       <h2 id="transfer-title">Training and transfer</h2>
@@ -86,7 +97,7 @@
         <div><dt>Driver feedback</dt><dd><strong>13 of 18</strong> preferred Cog-SF for safe driving.</dd></div>
       </dl>
       <p>Neither cue system produced a statistically significant change in interventions or vehicle contacts.</p>
-      <a href="https://alliance-ai.cs.jhu.edu/cog-sf/#results">Full results ↗</a>
+      <a href="https://alliance-ai.cs.jhu.edu/cog-sf/#results" target="_blank" rel="noopener noreferrer">Full results ↗</a>
     </section>
     <section>
       <h2>Manuscript</h2>

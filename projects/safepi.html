@@ -4,12 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SafePi: a runtime safety layer that checks a frozen π0.5 policy’s actions on a simulated SO-101 arm, and why avoiding collisions is not enough to finish the task.">
+  <link rel="canonical" href="https://wybhujk.github.io/projects/safepi.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yanbin Wang">
+  <meta property="og:url" content="https://wybhujk.github.io/projects/safepi.html">
+  <meta property="og:title" content="SafePi: Runtime Safety Filtering for Vision-Language-Action Policies | Yanbin Wang">
+  <meta property="og:description" content="SafePi: a runtime safety layer that checks a frozen π0.5 policy’s actions on a simulated SO-101 arm, and why avoiding collisions is not enough to finish the task.">
+  <meta property="og:image" content="https://wybhujk.github.io/assets/safepi/so101-recovery.webp">
+  <meta property="og:image:width" content="640">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="The simulated SO-101 picking up a cube">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#ffffff">
   <title>SafePi: Runtime Safety Filtering for Vision-Language-Action Policies | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="safepi.css">
-  <script defer src="../script.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=portfolio-2">
+  <link rel="stylesheet" href="safepi.css?v=portfolio-2">
+  <script defer src="../script.js?v=portfolio-2"></script>
 </head>
 <body data-root="..">
   <header class="site-header"><div class="nav-wrap">
@@ -22,7 +33,7 @@
   </div></header>
   <main class="container subpage project-page safepi-page">
     <a class="project-back" href="index.html">← All projects</a>
-    <p class="project-role">Independent project · Nov 2026 – present</p>
+    <p class="project-role">Independent project<span class="meta-sep"> · </span><span class="project-period">Nov 2026 – present</span></p>
     <h1>SafePi: Runtime Safety Filtering for Vision-Language-Action Policies</h1>
     <p id="so101-follow-up">I built SafePi to check whether the SO-101 arm or the object it carries could hit an obstacle during its next move.</p>
     <ol class="sequence" aria-label="How SafePi checks an action">
@@ -30,24 +41,22 @@
         <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M19 49H99M30 43V19H41V43M75 43V27H93V43"/><path class="signal" d="M46 30H70M52 24L46 30L52 36M64 24L70 30L64 36"/></svg><span><b>Check clearance</b>RGB-D and joint feedback</span></li>
         <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M19 30H47L63 15H100M47 30L63 46H77M95 10L100 15L95 20"/><path class="signal" d="M82 39V53M89 39V53M75 51Q60 60 45 44M45 51V44H52"/></svg><span><b>Execute or pause</b>Replan if a collision is likely</span></li>
       </ol>
-    <nav class="study-links" aria-label="SafePi experiments"><a href="#so101-results">SO-101 results</a> · <a href="#gripper-test">Gripper videos</a></nav>
+    <nav class="study-links" aria-label="SafePi experiments"><a href="#so101-results">Task completion</a> · <a href="#gripper-test">Grasp stability</a></nav>
     <section aria-labelledby="so101-results">
-      <h2 id="so101-results">SO-101 trials in MuJoCo</h2>
-      <p>I tested the <a href="https://huggingface.co/ViVi-AI/pi05_so101_pick_place" target="_blank" rel="noopener noreferrer">ViVi-AI pick-and-place policy</a> in simulation.</p>
-      <table class="safepi-results so101-table" aria-label="SO-101 simulation results by test condition">
-        <thead><tr><th scope="col">Test condition</th><th scope="col">Tasks completed</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Five static layouts</th><td>50/50</td></tr>
-          <tr><th scope="row">A moving obstacle entered the arm’s path</th><td>7/20</td></tr>
-        </tbody>
-      </table>
-      <p>The arm avoided collisions in all 20 moving-obstacle trials. As the obstacle moved, the filter kept rejecting new plans.</p>
+      <h2 id="so101-results">Safety and task completion</h2>
+      <p>I tested the <a href="https://huggingface.co/ViVi-AI/pi05_so101_pick_place" target="_blank" rel="noopener noreferrer">ViVi-AI pick-and-place policy</a> in MuJoCo under two conditions.</p>
+      <figure class="task-completion" aria-labelledby="completion-caption">
+        <figcaption id="completion-caption">SO-101 pick-and-place trials</figcaption>
+        <div><span>Five static layouts</span><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span><strong>100%</strong> (50/50)</span></div>
+        <div><span>Moving obstacle</span><span class="bar" aria-hidden="true"><i style="width:35%"></i></span><span><strong>35%</strong> (7/20)</span></div>
+      </figure>
+      <p>The arm avoided collisions in <strong>all 20 moving-obstacle trials</strong>. As the obstacle moved across its path, the filter repeatedly rejected new plans, often preventing the arm from finishing the task.</p>
       <p id="next-question">Could predicting where the obstacle will go help the arm resume sooner?</p>
     </section>
 
     <section aria-labelledby="gripper-test">
-      <h2 id="gripper-test">What happens to the cube during a pause?</h2>
-      <p>Same seed and static obstacles, different fingertip pads.</p>
+      <h2 id="gripper-test">Grasp stability during recovery</h2>
+      <p>In a separate test with static obstacles, I kept the layout and random seed fixed and changed the fingertip pads to see whether the gripper could hold the cube through a pause.</p>
       <div class="project-gallery project-gallery--video safepi-so101">
         <figure>
           <video controls playsinline preload="none" width="640" height="540" poster="../assets/safepi/so101-recovery.webp" aria-label="Simulated SO-101 stops, recovers, and places the cube with extended fingertip pads">
