@@ -62,6 +62,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .selected-item { display: grid; grid-template-columns: 125px minmax(0, 1fr); gap: 30px; margin: 20px 0 30px; }
 .selected-thumb { width: 125px; height: 92px; background: var(--media); border-radius: 3px; }
 .selected-thumb--text { display: grid; place-items: center; color: var(--muted); font-size: 18px; font-weight: 700; }
+.selected-item > a { align-self: start; }
 img.selected-thumb { display: block; object-fit: cover; }
 .selected-item h3 { text-wrap: balance; margin: 0; font-size: 18px; line-height: 1.4; font-weight: 500; }
 .selected-item p { margin: 2px 0 4px; text-wrap: pretty; }
@@ -362,7 +363,7 @@ img.selected-thumb { display: block; object-fit: cover; }
   .news-dates { font-size:14px; }
   .selected-item { display:block; }
   .selected-item::after { content:""; display:block; clear:both; }
-  .selected-thumb { float:right; margin:0 0 8px 12px; }
+  .selected-item > a { float:right; margin:0 0 8px 12px; }
 }
 
 /* Illustrated process figures */
@@ -398,7 +399,6 @@ img.selected-thumb { display: block; object-fit: cover; }
 .hardware-demo figcaption { margin-top: 6px; color: var(--muted); font-size: 13px; }
 .hardware-cover { object-position: 50% 34%; }
 .hardware-link img { object-position: 50% 36%; }
-.hardware-link { align-self: start; }
 .demo-link { font-size: 14px; }
 @media (max-width: 680px) {
   .hardware-demo { grid-template-columns: 1fr; gap: 18px; }
