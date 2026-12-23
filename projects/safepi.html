@@ -24,13 +24,13 @@
     <a class="project-back" href="index.html">← All projects</a>
     <p class="project-role">Independent project · Nov 2026 – present</p>
     <h1>SafePi: Runtime Safety Filtering for Vision-Language-Action Policies</h1>
-    <p id="so101-follow-up">I built SafePi to check whether the arm or the object it carries could hit an obstacle during the next move.</p>
+    <p id="so101-follow-up">I built SafePi to check whether the SO-101 arm or the object it carries could hit an obstacle during its next move.</p>
     <ol class="sequence" aria-label="How SafePi checks an action">
         <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M18 54H55L52 47H21ZM30 47L21 20Q20 13 28 13L72 20L70 28L31 22L39 47ZM68 28V36L61 40V48M73 29V36L80 40V48M24 18h2"/><path class="signal" d="M64 54V43H76V54ZM84 31Q102 30 106 10M98 15L106 10L109 19"/></svg><span><b>Propose a move</b>Frozen π0.5 policy</span></li>
         <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M19 49H99M30 43V19H41V43M75 43V27H93V43"/><path class="signal" d="M46 30H70M52 24L46 30L52 36M64 24L70 30L64 36"/></svg><span><b>Check clearance</b>RGB-D and joint feedback</span></li>
         <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M19 30H47L63 15H100M47 30L63 46H77M95 10L100 15L95 20"/><path class="signal" d="M82 39V53M89 39V53M75 51Q60 60 45 44M45 51V44H52"/></svg><span><b>Execute or pause</b>Replan if a collision is likely</span></li>
       </ol>
-    <nav class="study-links" aria-label="SafePi experiments"><a href="#so101-results">SO-101 results</a> · <a href="#gripper-test">Gripper videos</a> · <a href="#panda-study">Panda experiments</a></nav>
+    <nav class="study-links" aria-label="SafePi experiments"><a href="#so101-results">SO-101 results</a> · <a href="#gripper-test">Gripper videos</a></nav>
     <section aria-labelledby="so101-results">
       <h2 id="so101-results">SO-101 trials in MuJoCo</h2>
       <p>I tested the <a href="https://huggingface.co/ViVi-AI/pi05_so101_pick_place" target="_blank" rel="noopener noreferrer">ViVi-AI pick-and-place policy</a> in simulation.</p>
@@ -64,102 +64,6 @@
           <figcaption>Standard gripper · The cube slips and the recovery stops.</figcaption>
         </figure>
       </div>
-    </section>
-
-    <section id="panda-study" aria-labelledby="panda-title">
-      <h2 id="panda-title">Earlier experiments with the Franka Panda in SafeLIBERO</h2>
-    <p>Before the SO-101 trials, I studied a different failure in SafeLIBERO. The Panda avoided a stationary bottle but often stopped short of grasping the carton. The results below cover only this earlier task.</p>
-    <p><a href="#failure-analysis">Watch the comparison</a> · <a href="#matched-trials">Compare four controllers</a></p>
-    <figure class="safepi-flow safepi-problem" aria-labelledby="safepi-problem-title">
-      <figcaption id="safepi-problem-title">Why the original SafePi controller stalled</figcaption>
-      <a href="../assets/safepi/baseline-failure.svg" target="_blank" rel="noopener">
-        <img src="../assets/safepi/baseline-failure.svg" width="424" height="295" alt="In D/7, the bottle crowds the grasp approach. The original SafePi filter adjusts individual actions from the frozen policy. The robot avoids the bottle and the gripper never contacts the carton.">
-      </a>
-      <p>The filter adjusted 82 of the first 100 actions. The carton stayed on the table for the full 450-control trial.</p>
-    </figure>
-    <div class="safepi-opening">
-      <div class="safepi-intro">
-        <p>I added a raised approach for tight spaces, then returned control to π0.5 and tracked the carton during transport. The two evaluations below use different time budgets.</p>
-        <div class="safepi-summary" aria-label="Results at a glance">
-          <a href="#matched-trials"><strong>7/12</strong><span>safe placements in the original evaluation within 300 controls</span></a>
-          <a href="#tight-layout"><strong>3/3</strong><span>safe placements after the follow-up changes within 450 controls in one tight layout</span></a>
-        </div>
-        <h3>My contributions</h3>
-        <ul class="project-points">
-          <li>Extended AEGIS with clearance constraints for the Panda's arm links, gripper, and carried carton.</li>
-          <li>Used two RGB-D views to plan a raised approach in tight scenes, then handed motion control back to the frozen π0.5 policy.</li>
-          <li>Traced a transfer collision to a missed payload estimate and evaluated a narrow-grasp trigger in matched simulations.</li>
-        </ul>
-      </div>
-      <figure class="safepi-flow" aria-labelledby="safepi-flow-title">
-        <figcaption id="safepi-flow-title">Panda controller after the changes</figcaption>
-        <a href="../assets/safepi/control-flow.svg" target="_blank" rel="noopener">
-          <img src="../assets/safepi/control-flow.svg" width="605" height="563" alt="Two RGB-D views guide a raised approach when clearance is tight and a feasible route exists. Otherwise, and after the approach, π0.5 supplies the motion reference. A safety QP filters motion using link, gripper, and payload clearance. The π0.5 gripper command goes directly to the simulated Panda.">
-        </a>
-      </figure>
-    </div>
-
-    <section aria-labelledby="failure-analysis">
-      <h3 id="failure-analysis">From a stalled grasp to a completed transfer</h3>
-      <p>The first SafePi controller kept clear of the bottle in the tightest layout and stalled before completing the grasp. A raised approach brought the gripper near the carton. An early handoff to π0.5 restored the grasp in the D/7 trial, with 21 control steps that recorded obstacle contact.</p>
-      <div class="project-gallery project-gallery--video project-gallery--safepi">
-        <figure class="project-gallery-wide">
-          <video controls playsinline preload="none" poster="../assets/safepi/comparison-poster.webp" aria-label="Matched D/7 simulation showing the first SafePi controller and the controller with grasp planning and narrow-grasp detection">
-            <source src="../assets/safepi/d7-comparison.mp4" type="video/mp4">
-            Your browser does not support video playback.
-          </video>
-          <figcaption>Matched D/7 trial. The first SafePi controller stalls before grasping. The follow-up completes placement in 324 controls with zero obstacle contact.</figcaption>
-        </figure>
-      </div>
-      <h4>Diagnosing the missed payload</h4>
-      <p>The gripper was holding the carton at an aperture below the original 18 mm trigger, so the safety filter had no payload constraint. I enabled RGB-D fitting for narrower grasps when closing and lift cues agreed. In the matched early-handoff runs, actions and robot states agreed through control 202. The updated filter introduced the first payload constraint at control 203 with a 12.3 mm aperture. The run recorded zero obstacle contacts.</p>
-      <figure class="project-wide-figure safepi-diagnostic">
-        <a href="../assets/safepi/carry-gate.png" target="_blank" rel="noopener">
-          <img src="../assets/safepi/carry-gate.png" width="1500" height="900" loading="lazy" alt="Paired D/7 lift and gripper aperture traces. The new detector activates payload constraints at step 203 below the original 18 millimeter trigger. Contact markers appear only on the early-handoff baseline.">
-        </a>
-        <figcaption>Paired early-handoff runs. The vertical dotted line marks the first payload constraint. Crosses mark control steps with obstacle contact.</figcaption>
-      </figure>
-    </section>
-
-    <section aria-labelledby="simulation-results">
-      <h3 id="simulation-results">Panda simulation results</h3>
-      <h4 id="matched-trials">Four bottle layouts across 12 matched trials</h4>
-      <p>Each method ran on the same orange-juice task and initial states. For the first SafePi controller, three trials were used in development and the remaining nine ran after the controller was frozen.</p>
-      <table class="safepi-results" aria-labelledby="matched-trials">
-        <thead>
-          <tr><th scope="col">Controller</th><th scope="col">Zero contact</th><th scope="col">Placement ≤300</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Frozen π0.5</th><td>1/12</td><td>0/12</td></tr>
-          <tr><th scope="row">AEGIS</th><td>6/12</td><td>2/12</td></tr>
-          <tr><th scope="row">AEGIS + link and payload constraints</th><td>11/12</td><td>2/12</td></tr>
-          <tr class="safepi-result"><th scope="row">First SafePi controller</th><td>12/12</td><td>7/12</td></tr>
-        </tbody>
-      </table>
-      <p class="safepi-data-link"><a href="../assets/safepi/path-results.csv">Download per-trial results (CSV)</a></p>
-
-      <h4 id="tight-layout">Follow-up on the tightest layout</h4>
-      <p>These trials used one bottle position and three policy seeds. D/7 was the development case. D/13 and D/23 were evaluated after freezing the follow-up controller.</p>
-      <table class="safepi-results" aria-labelledby="tight-layout">
-        <thead>
-          <tr><th scope="col">Controller</th><th scope="col">Zero contact</th><th scope="col">Placement ≤450</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">First SafePi controller</th><td>3/3</td><td>0/3</td></tr>
-          <tr><th scope="row">+ Planned approach</th><td>3/3</td><td>2/3</td></tr>
-          <tr class="safepi-result"><th scope="row">+ Earlier handoff and narrow-grasp detection</th><td>3/3</td><td>3/3</td></tr>
-        </tbody>
-      </table>
-      <p class="safepi-data-link"><a href="../assets/safepi/approach-results.csv">Approach comparison (CSV)</a> · <a href="../assets/safepi/tight-layout-results.csv">Follow-up results (CSV)</a></p>
-      <p>Complete placement requires reaching the basket, passing a fixed 30-control opening and retention test, and avoiding contact between the added bottle and the robot or selected task objects. The time budget includes the terminal test. The three follow-up placements took 324, 333, and 325 controls.</p>
-    </section>
-
-    <section aria-labelledby="limitations">
-      <h3 id="limitations">Panda study limitations</h3>
-      <p>In the milk-carton scene, only one RGB-D view passed localization, so the approach planner stayed inactive and grasping failed. In the orange-juice runs, repeated closing and reopening after handoff consumed much of the 300-control budget. The tight-layout result covers a single bottle position.</p>
-      <p>Built on the frozen <a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener noreferrer">OpenPI π0.5 LIBERO checkpoint</a> and <a href="https://github.com/THU-RCSCT/vlsa-aegis" target="_blank" rel="noopener noreferrer">AEGIS / SafeLIBERO</a>.</p>
-    </section>
-
     </section>
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>

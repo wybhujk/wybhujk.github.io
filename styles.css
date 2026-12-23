@@ -133,10 +133,6 @@ img.selected-thumb { display: block; object-fit: cover; }
 .project-gallery-wide { grid-column: 1 / -1; }
 .project-gallery-wide img { max-height: 420px; object-fit: contain; }
 .project-gallery video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #111; }
-.project-gallery--safepi video { aspect-ratio: 13 / 8; }
-.safepi-flow { margin: 0 0 24px; padding: clamp(12px, 3vw, 22px); border: 1px solid var(--line); border-radius: 5px; background: var(--media); }
-.safepi-flow figcaption { margin-bottom: 12px; font-weight: 700; }
-.safepi-flow img { display: block; width: 100%; max-width: 650px; height: auto; margin-inline: auto; border-radius: 4px; background: #f7f7fa; }
 .project-gallery figcaption, .project-wide-figure figcaption { margin-top: 6px; color: var(--muted); font-size: 13px; }
 .project-wide-figure { margin-top: 22px; }
 .project-wide-figure img { background: var(--media); }
@@ -389,8 +385,6 @@ img.selected-thumb { display: block; object-fit: cover; }
 }
 .study-links { margin: 14px 0 22px; font-size: 15px; line-height: 1.8; }
 .study-links a { display: inline-block; }
-#panda-study { margin-top: 40px; border-top: 1px solid var(--line); }
-#panda-study h4 { margin: 20px 0 8px; font-size: 16px; }
 /* The portrait hardware clip and two wide reference clips retain their native ratios. */
 .hardware-demo {
   display: grid;

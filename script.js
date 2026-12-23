@@ -40,7 +40,7 @@ const pages = [
   { title: "Autonomous Driving in VEX U", description: "Competition · VEX U World Championship, localization, EKF, PROS and LemLib", path: "/competition/index.html" },
   { title: "CV", description: "Curriculum vitae PDF", path: "/cv/index.html" },
   { title: "Cog-SF: Cognitive Safety Filter", description: "Racing copilot at Johns Hopkins · Spoken cues, Hamilton–Jacobi safety filter, MuJoCo Warp and Assetto Corsa", path: "/projects/safe-rl.html" },
-  { title: "SafePi: Runtime Safety Filtering for VLA Policies", description: "Vision-language-action policies · SO-101, π0.5, RGB-D, MuJoCo, recovery after a safety stop, Panda and AEGIS", path: "/projects/safepi.html" },
+  { title: "SafePi: Runtime Safety Filtering for VLA Policies", description: "Vision-language-action policies · SO-101, π0.5, RGB-D, MuJoCo, recovery after a safety stop", path: "/projects/safepi.html" },
   { title: "Motion Imitation on the Unitree G1", description: "Hardware demo, monocular video, GVHMR, BeyondMimic, Tai Chi and the Charleston", path: "/projects/humanoid.html" },
   { title: "Vision-Guided Sweeping Robot", description: "STM32 and Raspberry Pi 5 mobile robotics", path: "/projects/sweeper.html" },
   { title: "Self-Balancing Wheel-Legged Robot", description: "Wheel-legged robot, dual STM32, FOC, IMU, PID and feedback faults", path: "/projects/balancing.html" },
