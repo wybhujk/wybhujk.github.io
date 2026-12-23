@@ -18,8 +18,8 @@
   <meta name="theme-color" content="#ffffff">
   <title>VEX U Robotics: Localization and Control | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../styles.css?v=portfolio-2">
-  <script defer src="../script.js?v=portfolio-2"></script>
+  <link rel="stylesheet" href="../styles.css?v=portfolio-3">
+  <script defer src="../script.js?v=portfolio-3"></script>
 </head>
 <body data-root="..">
   <header class="site-header"><div class="nav-wrap">
@@ -42,12 +42,12 @@
         <p><strong>Electrical &amp; Controls Team Member</strong><br>Sep 2024 – Aug 2025</p>
         <p class="competition-techline">C++ on PROS <span>·</span> LemLib</p>
         <section class="competition-highlights" aria-labelledby="outcomes-title">
-          <h2 id="outcomes-title">Competition results</h2>
+          <h2 id="outcomes-title">World Championship results</h2>
           <div class="competition-results">
-            <div><strong>2026</strong><span>VEX U World Championship · Division Champion, Top 3 of 121 teams · St. Louis, MO</span></div>
-            <div><strong>10–0–0</strong><span>2026 qualification record</span></div>
-            <div><strong>2025</strong><span>VEX U World Championship · Top 16 of 109 teams · Dallas, TX</span></div>
+            <div><strong>2026</strong><span><strong>Division Champion</strong> · Top 3 of 121 teams<br>10–0–0 qualification record · St. Louis, MO</span></div>
+            <div><strong>2025</strong><span>Top 16 of 109 teams · Dallas, TX</span></div>
           </div>
+          <a id="record-title" href="../assets/vex-results.webp" target="_blank" rel="noopener noreferrer">View full 2026 competition results ↗</a>
         </section>
       </div>
       <figure class="competition-lead">
@@ -58,7 +58,7 @@
 
     <section class="competition-section" aria-labelledby="problem-title">
       <h2 id="problem-title">From wheel motion to field position</h2>
-      <p>At Worlds in 2025, wheel slip caused the motor encoders to overestimate the distance traveled. The intake could start before the robot reached the game piece.</p>
+      <p>At the 2025 World Championship, wheel slip made our encoder-based distance estimates unreliable. The intake could start before the robot reached the game piece.</p>
       <ol class="sequence sequence-four vex-loop" aria-label="Sensor fusion, pose estimation and motion control">
         <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M33 9H87V53H33ZM40 24L52 12L57 17L45 29ZM63 17L68 12L80 24L75 29Z"/><path class="signal" d="M53 41A8 8 0 1 1 67 41M60 38L66 30"/></svg><span><b>Measure motion</b>Two tracking wheels at ±45°<br>IMU heading</span></li>
         <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M26 9V53H96M43 9V53M60 9V53M77 9V53M26 25H96M26 39H96"/><path class="signal" d="M36 47L55 34L74 29L88 13M78 14L88 13L89 23"/></svg><span><b>Estimate pose</b>Extended Kalman filter (EKF)</span></li>
@@ -68,7 +68,7 @@
       <p class="vex-feedback"><span>Sensor feedback updates the pose estimate as the robot moves</span></p>
       <div class="racing-opening">
         <div id="software-title">
-          <p>I rewrote the controller to trigger actions at specific field positions and headings. The robot could collect game pieces on the move and finished the same routine in <strong>60% less time</strong>.</p>
+          <p>I redesigned the controller to coordinate the drivetrain and intake using the robot’s estimated position and heading. The robot could then collect game pieces on the move and finish the same routine in <strong>60% less time</strong>.</p>
           <p>After a 60-second autonomous run, the robot finished <strong>within 10 cm</strong> of its target.</p>
         </div>
         <figure class="racing-photo">
@@ -87,14 +87,14 @@
             <source src="../assets/demos/vex-localization-2024.mp4" type="video/mp4">
             Your browser does not support video playback.
           </video>
-          <figcaption>December 2024 · Before field-relative localization</figcaption>
+          <figcaption>Dec 2024 · Encoder-based control</figcaption>
         </figure>
         <figure>
           <video controls playsinline preload="none" poster="../assets/demos/vex-localization-2026.webp" aria-label="April 2026 VEX demo with field-relative localization">
             <source src="../assets/demos/vex-localization-2026.mp4" type="video/mp4">
             Your browser does not support video playback.
           </video>
-          <figcaption>April 2026 · With field-relative localization</figcaption>
+          <figcaption>Apr 2026 · Field-relative localization</figcaption>
         </figure>
       </div>
     </section>
@@ -109,18 +109,9 @@
           </video>
           <figcaption>CQU VEX U team film · 2026 World Championship</figcaption>
         </figure>
-        <figure><a href="../assets/vex-match.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/vex-match.webp" width="1800" height="1200" alt="Teams gathered around the VEX U field during a match"></a><figcaption>On the competition field.</figcaption></figure>
-        <figure><a href="../assets/vex-team.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/vex-team.webp" width="1800" height="1198" alt="CQU VEX U team holding the 2026 division championship banner and award"></a><figcaption>The team with the division championship award.</figcaption></figure>
+        <figure><a href="../assets/vex-match.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/vex-match.webp" width="1800" height="1200" alt="Teams gathered around the VEX U field during a match"></a><figcaption>CQU1 at the 2026 VEX U World Championship</figcaption></figure>
+        <figure><a href="../assets/vex-team.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/vex-team.webp" width="1800" height="1198" alt="CQU VEX U team holding the 2026 division championship banner and award"></a><figcaption>Division champions · St. Louis, April 2026</figcaption></figure>
       </div>
-    </section>
-
-    <section class="competition-section record-section" aria-labelledby="record-title">
-      <div>
-        <h2 id="record-title">Match record</h2>
-        <p>2026 qualification, elimination, and skills results for CQU1.</p>
-        <p><a href="../assets/vex-results.webp" target="_blank" rel="noopener noreferrer">Open the full record ↗</a></p>
-      </div>
-      <a class="record-image" href="../assets/vex-results.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full VEX U event record image"><img src="../assets/vex-results.webp" width="1000" height="4011" alt="CQU1 2026 VEX Robotics World Championship match and skills results"></a>
     </section>
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>

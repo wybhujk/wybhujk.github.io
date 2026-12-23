@@ -45,7 +45,7 @@ const pages = [
   { title: "CV", description: "Curriculum vitae and PDF download", keywords: "resume education experience", path: "/cv/index.html" },
   { title: "Vision-Guided Sweeping Robot", description: "STM32 and Raspberry Pi 5 mobile robotics", keywords: "CQU LiDAR motion planning navigation PCB camera", path: "/projects/sweeper.html" },
   { title: "Self-Balancing Wheel-Legged Robot", description: "Dual STM32, FOC, IMU and feedback control", keywords: "wheel leg PID tilt balance fault tests", path: "/projects/balancing.html" },
-  { title: "Mobile Manipulation", description: "Line following, camera-guided grasping and arm kinematics", keywords: "CQU STM32 robot arm video inverse kinematics block", path: "/projects/mobile-manipulation.html" },
+  { title: "Mobile Manipulation with Vision-Guided Grasping", description: "Line following, camera-guided grasping and arm kinematics", keywords: "CQU STM32 robot arm video inverse kinematics block", path: "/projects/mobile-manipulation.html" },
   { title: "Teaching and mentoring", description: "Advanced Robotics and the VEX U team at Chongqing University", keywords: "CQU teaching assistant mentor", path: "/index.html#leadership" },
 ];
 

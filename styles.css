@@ -86,7 +86,7 @@ img.selected-thumb { display: block; object-fit: cover; }
 .project-card { position: relative; scroll-margin-top: 80px; }
 .project-media { aspect-ratio: 1.9; overflow: hidden; background: var(--media); }
 .project-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.projects-page #safepi img { object-position: center 28%; }
+.projects-page #safepi img { object-position: center; }
 .projects-page #safe-rl img { object-position: center 5%; }
 .project-card h2, .project-card h3 { font-size: 20px; font-weight: 500; line-height: 1.3; text-wrap: balance; margin: 13px 0 4px; }
 .project-card a::after { content: ""; position: absolute; inset: 0; }
@@ -139,7 +139,19 @@ img.selected-thumb { display: block; object-fit: cover; }
 .project-wide-figure { margin-top: 22px; }
 .project-wide-figure img { background: var(--media); }
 .humanoid-section p { margin: 8px 0 14px; }
-.project-lead-photo { max-width: 420px; margin-bottom: 22px; }
+.prototype-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 29%);
+  gap: clamp(24px, 5vw, 60px);
+  align-items: center;
+  margin-top: 32px;
+}
+.prototype-detail h2 { margin-top: 0; }
+.prototype-detail p { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .prototype-detail { grid-template-columns: 1fr; gap: 16px; }
+  .prototype-detail figure { width: min(100%, 320px); justify-self: center; }
+}
 .manipulation-demo {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 36%;
@@ -172,8 +184,8 @@ img.selected-thumb { display: block; object-fit: cover; }
 .competition-section { margin-top: 46px; }
 .competition-section h2 { margin: 0 0 18px; font-size: 29px; font-weight: 300; line-height: 1.3; }
 .competition-section > p { margin: 0 0 20px; }
-.competition-results { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.competition-results > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 25px; padding: 13px 4px; }
+.competition-results { margin-bottom: 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.competition-results > div { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 16px; padding: 13px 4px; }
 .competition-results > div + div { border-top: 1px solid var(--line); }
 .competition-results strong { font-weight: 700; }
 .competition-flow { margin: 24px 0 26px; border: 1px solid var(--line); background: var(--media); padding: 24px; }
@@ -194,10 +206,6 @@ img.selected-thumb { display: block; object-fit: cover; }
 .competition-gallery figure { min-width: 0; margin: 0; }
 .competition-gallery a { display: block; }
 .competition-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; }
-.record-section { display: grid; grid-template-columns: minmax(0, 1fr) 255px; gap: 40px; align-items: start; }
-.record-section p { margin: 0 0 18px; }
-.record-image { display: block; }
-.record-image img { display: block; width: 100%; height: 560px; object-fit: cover; object-position: top; border: 1px solid var(--line); }
 .site-footer { width: 100%; min-height: 35px; padding: 8px 18px; background: var(--footer); color: #fff; font-size: 12px; text-align: center; }
 
 .search-dialog { width: min(560px, calc(100% - 30px)); max-height: min(500px, calc(100vh - 80px)); border: 1px solid var(--line); border-radius: 4px; padding: 0; background: var(--background); color: var(--foreground); box-shadow: 0 14px 50px #0004; }
@@ -252,7 +260,6 @@ img.selected-thumb { display: block; object-fit: cover; }
   .project-card h2 { align-self: end; margin: 0; }
   .project-card .project-role { align-self: start; margin: 0; font-size: 13px; text-wrap: balance; }
   .project-card p:not(.project-role) { grid-column: 1 / -1; font-size: 15px; }
-  .projects-page #safepi img { transform: scale(1.1); object-position: center; }
   .more-projects-title { margin-top: 26px; }
   .project-gallery { grid-template-columns: 1fr; }
   .project-gallery-wide { grid-column: auto; }
@@ -265,8 +272,6 @@ img.selected-thumb { display: block; object-fit: cover; }
   .competition-notes { grid-template-columns: 1fr; gap: 22px; }
   .competition-results > div { grid-template-columns: 65px minmax(0, 1fr); gap: 12px; }
   .competition-gallery { grid-template-columns: 1fr; gap: 22px; }
-  .record-section { grid-template-columns: 1fr; gap: 8px; }
-  .record-image { max-width: 260px; }
 
 }
 
@@ -315,7 +320,6 @@ img.selected-thumb { display: block; object-fit: cover; }
 .layer-note { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
 .racing-results td { white-space: normal !important; }
 .racing-results tbody th { width: 38%; }
-.media-label { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 3px; background: var(--media); color: var(--foreground); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 
 @media (max-width: 700px) {
   .racing-opening { grid-template-columns: 1fr; }
@@ -485,10 +489,10 @@ img.selected-thumb { display: block; object-fit: cover; }
   .vex-feedback span::before { content: "↺ "; }
   .vex-feedback { text-wrap: balance; }
 }
-/* The portrait hardware clip and two wide reference clips retain their native ratios. */
+/* Balance the hardware clip against the two reference videos and their captions. */
 .hardware-demo {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
   gap: 22px;
   margin: 22px 0;
 }
@@ -503,4 +507,10 @@ img.selected-thumb { display: block; object-fit: cover; }
   .hardware-demo { grid-template-columns: 1fr; gap: 18px; }
   .hardware-demo > figure { width: min(100%, 365px); justify-self: center; }
   .g1-reference-clips { gap: 18px; }
+  /* Give native controls their own space below the very wide reconstruction. */
+  .g1-reference-clips figure:first-child video {
+    aspect-ratio: 2.35;
+    object-fit: contain;
+    object-position: top;
+  }
 }
