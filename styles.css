@@ -86,7 +86,7 @@ img.selected-thumb { display: block; object-fit: cover; }
 .project-card { position: relative; scroll-margin-top: 80px; }
 .project-media { aspect-ratio: 1.9; overflow: hidden; background: var(--media); }
 .project-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.projects-page #safepi img { object-position: center; }
+.projects-page #safepi img { object-position: 55% 13%; }
 .projects-page #safe-rl img { object-position: center 5%; }
 .project-card h2, .project-card h3 { font-size: 20px; font-weight: 500; line-height: 1.3; text-wrap: balance; margin: 13px 0 4px; }
 .project-card a::after { content: ""; position: absolute; inset: 0; }

@@ -1,4 +1,19 @@
 .safepi-page [id] { scroll-margin-top: 80px; }
+.safepi-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36%;
+  gap: clamp(24px, 4vw, 40px);
+  align-items: center;
+  margin: 20px 0 24px;
+}
+.safepi-intro p, .safepi-intro figure { margin: 0; }
+.safepi-intro p + p { margin-top: 14px; }
+.safepi-intro img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.safepi-intro figcaption { margin-top: 6px; color: var(--muted); font-size: 13px; text-wrap: pretty; }
+@media (max-width: 700px) {
+  .safepi-intro { grid-template-columns: 1fr; gap: 16px; }
+  .safepi-intro figure { width: min(100%, 420px); justify-self: center; }
+}
 .safepi-so101 video { aspect-ratio: 32 / 27; height: auto; }
 .task-completion { margin: 20px 0; padding: 16px 0; border-block: 1px solid var(--line); }
 .task-completion figcaption { font-weight: 500; margin-bottom: 12px; }
