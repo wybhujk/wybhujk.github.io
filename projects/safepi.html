@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SafePi: a runtime safety layer that checks a frozen π0.5 policy’s actions on a simulated SO-101 arm, and why avoiding collisions is not enough to finish the task.">
+  <meta name="description" content="SafePi checks for collision risks during robotic manipulation. MuJoCo experiments examine whether an SO-101 arm can resume and complete a task after a safety stop.">
   <link rel="canonical" href="https://wybhujk.github.io/projects/safepi.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yanbin Wang">
   <meta property="og:url" content="https://wybhujk.github.io/projects/safepi.html">
   <meta property="og:title" content="SafePi: Runtime Safety Filtering for VLA Policies | Yanbin Wang">
-  <meta property="og:description" content="SafePi: a runtime safety layer that checks a frozen π0.5 policy’s actions on a simulated SO-101 arm, and why avoiding collisions is not enough to finish the task.">
+  <meta property="og:description" content="SafePi checks for collision risks during robotic manipulation. MuJoCo experiments examine whether an SO-101 arm can resume and complete a task after a safety stop.">
   <meta property="og:image" content="https://wybhujk.github.io/assets/safepi/so101-hardware.jpg">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1080">
@@ -19,7 +19,7 @@
   <title>SafePi: Runtime Safety Filtering for VLA Policies | Yanbin Wang</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23b509ac'%3EYW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css?v=portfolio-3">
-  <link rel="stylesheet" href="safepi.css?v=portfolio-3">
+  <link rel="stylesheet" href="safepi.css?v=portfolio-4">
   <script defer src="../script.js?v=portfolio-3"></script>
 </head>
 <body data-root="..">
@@ -37,8 +37,8 @@
     <h1>SafePi: Runtime Safety Filtering for VLA Policies</h1>
     <div class="safepi-intro">
       <div>
-        <p id="so101-follow-up">I built SafePi to flag potential collisions before a robot executes a move proposed by a vision-language-action (VLA) policy. The filter checks both the arm and the object it carries.</p>
-        <p>The <a href="https://huggingface.co/docs/lerobot/so101" target="_blank" rel="noopener noreferrer">SO-101</a> is a tabletop robot arm. Five motors position and orient the gripper, and a sixth opens and closes it. I used a MuJoCo model of the arm to study how it resumes a pick-and-place task after a safety stop.</p>
+        <p id="so101-follow-up">An arm carrying a cube can stop in time to avoid a collision and still drop the cube. I built SafePi to study how a robot can <strong>resume safely and finish the task</strong> after an interruption.</p>
+        <p>I tested SafePi in MuJoCo on a model of the <a href="https://huggingface.co/docs/lerobot/so101" target="_blank" rel="noopener noreferrer">SO&#8209;101</a> tabletop arm. For each move proposed by a vision-language-action (VLA) policy, the filter uses RGB-D images and joint feedback to check whether the arm or the cube could hit an obstacle.</p>
       </div>
       <figure>
         <img src="../assets/safepi/so101-hardware.jpg" width="1440" height="1080" alt="White SO-101 arm clamped to a table, with a camera mounted beside the gripper">
@@ -46,25 +46,28 @@
       </figure>
     </div>
     <ol class="sequence" aria-label="How SafePi checks an action">
-        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M18 54H55L52 47H21ZM30 47L21 20Q20 13 28 13L72 20L70 28L31 22L39 47ZM68 28V36L61 40V48M73 29V36L80 40V48M24 18h2"/><path class="signal" d="M64 54V43H76V54ZM84 31Q102 30 106 10M98 15L106 10L109 19"/></svg><span><b>Propose a move</b>Frozen π0.5 policy</span></li>
-        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M19 49H99M30 43V19H41V43M75 43V27H93V43"/><path class="signal" d="M46 30H70M52 24L46 30L52 36M64 24L70 30L64 36"/></svg><span><b>Check clearance</b>RGB-D and joint feedback</span></li>
-        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M19 30H47L63 15H100M47 30L63 46H77M95 10L100 15L95 20"/><path class="signal" d="M82 39V53M89 39V53M75 51Q60 60 45 44M45 51V44H52"/></svg><span><b>Execute or pause</b>Replan if a collision is likely</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M18 54H55L52 47H21ZM30 47L21 20Q20 13 28 13L72 20L70 28L31 22L39 47ZM68 28V36L61 40V48M73 29V36L80 40V48M24 18h2"/><path class="signal" d="M64 54V43H76V54ZM84 31Q102 30 106 10M98 15L106 10L109 19"/></svg><span><b>Propose a move</b><a href="https://huggingface.co/ViVi-AI/pi05_so101_pick_place" target="_blank" rel="noopener noreferrer">π0.5 pick-and-place policy</a></span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M19 49H99M30 43V19H41V43M75 43V27H93V43"/><path class="signal" d="M46 30H70M52 24L46 30L52 36M64 24L70 30L64 36"/></svg><span><b>Check clearance</b>Arm and grasped object</span></li>
+        <li><svg viewBox="0 0 120 62" aria-hidden="true" focusable="false"><path d="M19 30H47L63 15H100M47 30L63 46H77M95 10L100 15L95 20"/><path class="signal" d="M82 39V53M89 39V53M75 51Q60 60 45 44M45 51V44H52"/></svg><span><b>Execute or pause</b>Pause if a collision is likely</span></li>
       </ol>
     <section aria-labelledby="so101-results">
       <h2 id="so101-results">Safety and task completion</h2>
-      <p>I tested the <a href="https://huggingface.co/ViVi-AI/pi05_so101_pick_place" target="_blank" rel="noopener noreferrer">ViVi-AI pick-and-place policy</a> in MuJoCo under two conditions.</p>
-      <figure class="task-completion" aria-labelledby="completion-caption">
-        <figcaption id="completion-caption">Task completion rate in simulation</figcaption>
-        <div><span>Five static layouts</span><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span><strong>100%</strong> (50/50)</span></div>
-        <div><span>Moving obstacle</span><span class="bar" aria-hidden="true"><i style="width:35%"></i></span><span><strong>35%</strong> (7/20)</span></div>
-      </figure>
-      <p><strong>No collisions occurred in the 20 moving-obstacle trials.</strong> As the obstacle crossed the arm’s path, the filter repeatedly rejected new plans, often leaving the task unfinished.</p>
-      <p id="next-question">I’m interested in whether predicting the obstacle’s motion could help the arm resume sooner without risking a collision.</p>
+      <p id="completion-caption">I tracked obstacle contacts and checked that the arm released the cube in the target area, let it settle and withdrew the gripper.</p>
+      <dl class="safepi-results">
+        <div>
+          <dt>Static layouts</dt>
+          <dd>The arm completed <strong>50 of 50 trials</strong> with no recorded collisions. I used the same ten seeds across five layouts, including one with a clear path. The simulated gripper had 6&nbsp;mm fingertip pads.</dd>
+        </div>
+        <div>
+          <dt>Moving obstacles</dt>
+          <dd>In separate trials, the arm sometimes avoided contact but failed to finish the task. In some runs, the cube slipped during a pause or as the arm resumed moving.</dd>
+        </div>
+      </dl>
     </section>
 
     <section aria-labelledby="gripper-test">
-      <h2 id="gripper-test">Grasp stability during recovery</h2>
-      <p>In a separate simulation with static obstacles, I compared two sets of fingertip pads to see whether the gripper could hold the cube through a pause. I kept the layout and random seed fixed.</p>
+      <h2 id="gripper-test">Grasp stability after a stop</h2>
+      <p>I varied the fingertip pads in two separate runs with the same static layout and random seed.</p>
       <div class="project-gallery project-gallery--video safepi-so101">
         <figure>
           <video controls playsinline preload="none" width="640" height="540" poster="../assets/safepi/so101-grasp-loss.webp?v=outcome" aria-label="Simulated SO-101 stops after the standard gripper loses the cube during recovery">
@@ -81,6 +84,11 @@
           <figcaption><strong>Extended fingertip pads</strong> · The arm places the cube in the target square.</figcaption>
         </figure>
       </div>
+    </section>
+
+    <section aria-labelledby="recovery-title">
+      <h2 id="recovery-title">When should the arm resume?</h2>
+      <p id="next-question">Resuming too soon can trigger another stop. Waiting longer can put the grasp at risk. I want to test whether predicting an obstacle’s motion can help the arm complete more tasks without increasing collisions.</p>
     </section>
   </main>
   <footer class="site-footer">© <span class="year">2026</span> Yanbin Wang. Hosted by GitHub Pages.</footer>

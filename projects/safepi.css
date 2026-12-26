@@ -15,20 +15,17 @@
   .safepi-intro figure { width: min(100%, 420px); justify-self: center; }
 }
 .safepi-so101 video { aspect-ratio: 32 / 27; height: auto; }
-.task-completion { margin: 20px 0; padding: 16px 0; border-block: 1px solid var(--line); }
-.task-completion figcaption { font-weight: 500; margin-bottom: 12px; }
-.task-completion div {
+.safepi-results { margin: 14px 0 0; border-block: 1px solid var(--line); }
+.safepi-results > div {
   display: grid;
-  grid-template-columns: 10rem minmax(0, 1fr) 8rem;
-  align-items: center;
-  gap: 16px;
-  margin: 9px 0;
-  font-size: 15px;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 24px;
+  padding: 14px 0;
+  line-height: 1.6;
 }
-.task-completion .bar { height: 12px; background: var(--line); }
-.task-completion i { display: block; height: 100%; background: var(--accent); }
-.task-completion div span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-@media (max-width: 540px) {
-  .task-completion div { grid-template-columns: 1fr auto; gap: 5px; margin: 12px 0; font-size: 14px; }
-  .task-completion .bar { grid-area: 2 / 1 / 3 / -1; }
+.safepi-results > div + div { border-top: 1px solid var(--line); }
+.safepi-results dt { font-weight: 500; }
+.safepi-results dd { margin: 0; text-wrap: pretty; }
+@media (max-width: 620px) {
+  .safepi-results > div { grid-template-columns: 1fr; gap: 4px; }
 }
